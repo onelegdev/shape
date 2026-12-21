@@ -116,7 +116,13 @@ it('renders no label markup when there is no label', function () {
 it('passes attributes straight through', function () {
     expect(Blade::render('<x-shape::checkbox name="terms" wire:model="terms" checked />'))
         ->toContain('wire:model="terms"')
-        ->toContain('checked');
+        ->toContain('checked="checked"');
+});
+
+it('leaves the box unticked when checked is bound false', function () {
+    // The box's own classes say `checked:` too, so only the attribute counts.
+    expect(Blade::render('<x-shape::checkbox name="terms" :checked="false" />'))
+        ->not->toContain('checked="checked"');
 });
 
 it('moves the box, the tick, the gap and the text with one word', function (string $size, string $box, string $tick, string $gap, string $type) {

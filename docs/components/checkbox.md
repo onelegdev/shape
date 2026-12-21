@@ -39,6 +39,23 @@ name, and state the shared name once on the [field](field.md):
 
 Each checkbox gets `name="days"` and an id of `days-{value}`.
 
+### Side by side
+
+`checkbox.group` lays the boxes out inside the fieldset. `orientation="horizontal"`
+puts them in a row that wraps when it runs out of room; the default, `vertical`,
+stacks them:
+
+@docs('preview', name: 'checkbox-group-horizontal', layout: 'stack')
+
+The group goes inside the field rather than replacing it. The field stacks its
+own children, so the legend stays above the row and only the checkboxes move.
+It adds no `role` and no name of its own: the fieldset is already the group, and
+the legend already names it. The checkboxes still take their name from
+`field-name`, because `@aware` looks past the group to the field.
+
+The gaps — `gap-x-6 gap-y-2` in a row, `gap-2` in a stack — are written at zero
+specificity, so a `gap-*` class on the group wins without a flag.
+
 ## Indeterminate
 
 There is no `indeterminate` prop, because there could not be a working one:
@@ -114,6 +131,12 @@ see [Overriding one](icon.md#overriding-one).
 
 `checked`, `disabled`, `required` and `wire:model` pass through to the
 `<input>`.
+
+`checkbox.group` takes one prop:
+
+| Prop | Default | Values |
+| --- | --- | --- |
+| `orientation` | `vertical` | `vertical`, `horizontal` |
 
 The control sits inside its own `<label>`, so nothing needs a `for` and nothing
 can drift out of sync. The `id` is still resolved and rendered, because

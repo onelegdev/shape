@@ -2,6 +2,13 @@
 
 ## [Unreleased](https://github.com/onelegdev/shape/compare/v0.1.0...HEAD)
 
+### Checkbox groups side by side
+
+`<x-shape::checkbox.group orientation="horizontal">` lays a set of checkboxes in
+a row that wraps, inside the fieldset and after its legend, so the legend stays
+above. The default, `vertical`, stacks them. The checkboxes still take their
+name from the field's `field-name`.
+
 ### One size scale, `xs` to `xl`
 
 Every component that takes a `size` now answers to the same five words —

@@ -34,6 +34,44 @@ it('takes its name from the field it sits in', function () {
     expect($html)->toContain('name="days"')->toContain('id="days-mon"');
 });
 
+it('stacks a group by default and lays it in a wrapping row when asked', function () {
+    $stacked = Blade::render('<x-shape::checkbox.group><x-shape::checkbox name="a" /></x-shape::checkbox.group>');
+    $row = Blade::render('<x-shape::checkbox.group orientation="horizontal"><x-shape::checkbox name="a" /></x-shape::checkbox.group>');
+
+    expect($stacked)
+        ->toContain('data-shape-checkbox-group')
+        ->toContain('data-shape-orientation="vertical"')
+        ->toContain('flex-col');
+
+    expect($row)
+        ->toContain('data-shape-orientation="horizontal"')
+        ->toContain('flex-row')
+        ->toContain('flex-wrap')
+        ->not->toContain('flex-col');
+});
+
+it('adds no group role of its own inside the fieldset that already is one', function () {
+    expect(Blade::render('<x-shape::checkbox.group orientation="horizontal" />'))
+        ->not->toContain('role="group"');
+});
+
+it('lets the checkboxes in a group take their name from the field around it', function () {
+    $html = Blade::render(<<<'BLADE'
+        <x-shape::field as="fieldset" field-name="days">
+            <x-shape::label as="legend">Days</x-shape::label>
+            <x-shape::checkbox.group orientation="horizontal">
+                <x-shape::checkbox value="mon" label="Monday" />
+                <x-shape::checkbox value="tue" label="Tuesday" />
+            </x-shape::checkbox.group>
+        </x-shape::field>
+    BLADE);
+
+    expect($html)
+        ->toContain('id="days-mon"')
+        ->toContain('id="days-tue"')
+        ->and(substr_count($html, 'name="days"'))->toBe(2);
+});
+
 it('draws its own box rather than using the platform one', function () {
     expect(Blade::render('<x-shape::checkbox name="terms" />'))->toContain('appearance-none');
 });

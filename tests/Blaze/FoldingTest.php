@@ -386,6 +386,23 @@ it('folds every call site in the forms set', function () {
     ]);
 });
 
+it('folds a checkbox group and still hands the field name past it', function () {
+    // `@aware` has to walk through the group to reach the field. Folded, the
+    // group is inlined away, so this is the case where that could quietly stop.
+    $folded = array_count_values(foldedComponentsWhileRendering('static-checkbox-group'));
+
+    expect($folded)->toMatchArray([
+        'shape::field' => 1,
+        'shape::checkbox.group' => 1,
+        'shape::checkbox' => 2,
+    ]);
+
+    expect(view('static-checkbox-group')->render())
+        ->toContain('data-shape-checkbox-group')
+        ->toContain('id="days-mon"')
+        ->toContain('id="days-tue"');
+});
+
 it('leaves nothing in the form fixture to resolve at runtime', function () {
     $fixture = __DIR__.'/../fixtures/views/static-form.blade.php';
 

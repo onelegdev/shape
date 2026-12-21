@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Shape\Console\Commands;
+namespace Onelegdev\Shape\Console\Commands;
 
 use Illuminate\Console\Command;
 use InvalidArgumentException;
-use Onelegstudios\Shape\FoldSafety;
-use Onelegstudios\Shape\IconSlots;
-use Onelegstudios\Shape\Registry;
+use Onelegdev\Shape\FoldSafety;
+use Onelegdev\Shape\IconSlots;
+use Onelegdev\Shape\Registry;
 use SplFileInfo;
 use Symfony\Component\Finder\Finder;
 

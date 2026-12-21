@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Event;
 use Illuminate\View\Component;
 use Livewire\Blaze\Blaze;
 use Livewire\Blaze\Events\ComponentFolded;
-use Onelegstudios\Shape\Tests\TestCase;
+use Onelegdev\Shape\Tests\TestCase;
 
 /**
  * A set generated into a subdirectory of its own.

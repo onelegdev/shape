@@ -1,6 +1,6 @@
 # Release Notes
 
-## [Unreleased](https://github.com/onelegstudios/shape/compare/v0.1.0...HEAD)
+## [Unreleased](https://github.com/onelegdev/shape/compare/v0.1.0...HEAD)
 
 ### One size scale, `xs` to `xl`
 
@@ -95,7 +95,7 @@ Also: `tabs.tab` now writes its own `gap-2` at zero specificity, so the strip ca
 move it. Two gap utilities at the same weight are decided by Tailwind's ordering
 rather than by which one meant it — the same bug the small button's gap had.
 
-## [v0.1.0](https://github.com/onelegstudios/shape/compare/v0.1.0...v0.1.0) - 2026-09-06
+## [v0.1.0](https://github.com/onelegdev/shape/compare/v0.1.0...v0.1.0) - 2026-09-06
 
 First public pre-release of Shape.
 
@@ -106,7 +106,7 @@ compile time. There is no compiled CSS, no config to publish before the package
 works, and no asset to build.
 
 ```bash
-composer require onelegstudios/shape
+composer require onelegdev/shape
 php artisan shape:install
 
 ```
@@ -191,7 +191,7 @@ non-zero, so it can sit in CI.
 
 ### Documentation
 
-The docs live in [docs/](https://github.com/onelegstudios/shape/tree/main/docs) as
+The docs live in [docs/](https://github.com/onelegdev/shape/tree/main/docs) as
 markdown, committed alongside the code they describe, and the workbench serves
 them next to a gallery of every component. Each example is a single file that both
 renders and prints, and a test asserts every one of them still compiles — so a

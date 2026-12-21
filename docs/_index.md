@@ -8,14 +8,14 @@ at compile time.
 ## Installation
 
 ```bash
-composer require onelegstudios/shape
+composer require onelegdev/shape
 ```
 
 Import the design tokens after Tailwind in your application stylesheet:
 
 ```css
 @import "tailwindcss";
-@import "../../vendor/onelegstudios/shape/resources/css/shape.css";
+@import "../../vendor/onelegdev/shape/resources/css/shape.css";
 ```
 
 The token file declares `@source "../views"`, so your Tailwind build scans the
@@ -97,7 +97,7 @@ One file, for the overlays, the feedback channel, and the keyboard behaviour of
 a tab strip:
 
 ```js
-import shape from "../../vendor/onelegstudios/shape/resources/js/shape.js";
+import shape from "../../vendor/onelegdev/shape/resources/js/shape.js";
 
 shape(); // or, if you use Alpine: Alpine.plugin(shape)
 ```

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
-use Onelegstudios\Shape\ShapeServiceProvider;
+use Onelegdev\Shape\ShapeServiceProvider;
 
 it('publishes each resource group under its own tag', function (string $tag) {
     expect(ServiceProvider::pathsToPublish(ShapeServiceProvider::class, $tag))->not->toBeEmpty();

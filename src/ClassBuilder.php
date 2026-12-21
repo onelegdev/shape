@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Shape;
+namespace Onelegdev\Shape;
 
 use Illuminate\Support\Arr;
 use Stringable;

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Shape;
+namespace Onelegdev\Shape;
 
 /**
  * The fold-safety rules, in one place because two callers need them.

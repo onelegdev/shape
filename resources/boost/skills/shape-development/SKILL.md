@@ -16,7 +16,7 @@ template at compile time.
 
 ## Primary Goal
 
-- apply the `onelegstudios/shape` package's public API in the smallest correct way
+- apply the `onelegdev/shape` package's public API in the smallest correct way
 - write call sites that stay on the fold path, because that is a property of the
   application's templates and not only of the package
 
@@ -24,14 +24,14 @@ template at compile time.
 
 ### 1. Inspect the Laravel app context
 
-- confirm the app is a Laravel project with `onelegstudios/shape` installed
+- confirm the app is a Laravel project with `onelegdev/shape` installed
 - check whether `livewire/blaze` is installed; Shape works without it, and folds with it
 - check `resources/css/app.css` for the token import and `resources/js/app.js` for the script
 
 ### 2. Install, if it is not installed
 
 ```bash
-composer require onelegstudios/shape
+composer require onelegdev/shape
 php artisan shape:install
 ```
 
@@ -45,11 +45,11 @@ The two lines:
 
 ```css
 @import 'tailwindcss';
-@import '../../vendor/onelegstudios/shape/resources/css/shape.css';
+@import '../../vendor/onelegdev/shape/resources/css/shape.css';
 ```
 
 ```js
-import shape from '../../vendor/onelegstudios/shape/resources/js/shape.js'
+import shape from '../../vendor/onelegdev/shape/resources/js/shape.js'
 
 shape()   // or, with Alpine: Alpine.plugin(shape)
 ```
@@ -161,7 +161,7 @@ also the only form Blaze will memoize:
 ```
 
 ```php
-use Onelegstudios\Shape\Facades\Shape;
+use Onelegdev\Shape\Facades\Shape;
 
 Shape::toast()->success('Invoice sent')->description('A copy went to billing.')->send();
 
@@ -403,11 +403,11 @@ Shape, **missing**.
 
 Read before executing:
 
-- [docs/_index.md](https://github.com/onelegstudios/shape/blob/main/docs/_index.md) — every component, with its tier
-- [docs/folding.md](https://github.com/onelegstudios/shape/blob/main/docs/folding.md) — what keeps a call site on the fold path
-- [docs/forms.md](https://github.com/onelegstudios/shape/blob/main/docs/forms.md) — the field shorthand and name resolution
-- [docs/tooling.md](https://github.com/onelegstudios/shape/blob/main/docs/tooling.md) — the nine commands
-- `vendor/onelegstudios/shape/resources/registry.json` — components, files, dependencies, tiers
+- [docs/_index.md](https://github.com/onelegdev/shape/blob/main/docs/_index.md) — every component, with its tier
+- [docs/folding.md](https://github.com/onelegdev/shape/blob/main/docs/folding.md) — what keeps a call site on the fold path
+- [docs/forms.md](https://github.com/onelegdev/shape/blob/main/docs/forms.md) — the field shorthand and name resolution
+- [docs/tooling.md](https://github.com/onelegdev/shape/blob/main/docs/tooling.md) — the nine commands
+- `vendor/onelegdev/shape/resources/registry.json` — components, files, dependencies, tiers
 
 ## Examples
 

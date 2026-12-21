@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Shape\IconSlots;
-use Onelegstudios\Shape\Registry;
+use Onelegdev\Shape\IconSlots;
+use Onelegdev\Shape\Registry;
 use Symfony\Component\Finder\Finder;
 
 /**

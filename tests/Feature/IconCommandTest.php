@@ -3,10 +3,10 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Blade;
-use Onelegstudios\Shape\IconSet;
-use Onelegstudios\Shape\IconSlots;
-use Onelegstudios\Shape\Registry;
-use Onelegstudios\Shape\Tests\TestCase;
+use Onelegdev\Shape\IconSet;
+use Onelegdev\Shape\IconSlots;
+use Onelegdev\Shape\Registry;
+use Onelegdev\Shape\Tests\TestCase;
 use Symfony\Component\Console\Exception\InvalidOptionException;
 
 beforeAll(function () {

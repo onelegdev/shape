@@ -11,8 +11,8 @@ use Illuminate\Support\Facades\Session;
 use Illuminate\View\Component;
 use Livewire\Blaze\Blaze;
 use Livewire\Blaze\Events\ComponentFolded;
-use Onelegstudios\Shape\Facades\Shape;
-use Onelegstudios\Shape\FeedbackChannel;
+use Onelegdev\Shape\Facades\Shape;
+use Onelegdev\Shape\FeedbackChannel;
 
 /**
  * Folding happens during Blade compilation, so every test here starts from a

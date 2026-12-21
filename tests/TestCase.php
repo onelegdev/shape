@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Shape\Tests;
+namespace Onelegdev\Shape\Tests;
 
 use Illuminate\Filesystem\Filesystem;
 use Illuminate\Support\Facades\Http;
-use Onelegstudios\Shape\Facades\Shape as ShapeFacade;
-use Onelegstudios\Shape\ShapeServiceProvider;
+use Onelegdev\Shape\Facades\Shape as ShapeFacade;
+use Onelegdev\Shape\ShapeServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 
 abstract class TestCase extends Orchestra

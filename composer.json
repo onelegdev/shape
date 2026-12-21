@@ -1,6 +1,6 @@
 {
   "$schema": "https://getcomposer.org/schema.json",
-  "name": "onelegstudios/shape",
+  "name": "onelegdev/shape",
   "description": "Shape the interface. Predictable Blade UI components for Livewire applications. Components are anonymous Blade files, styled with Tailwind, and annotated so that Blaze can fold them into their parent templates at compile time.",
   "keywords": [
     "blade",
@@ -13,19 +13,19 @@
     "tailwindcss",
     "ui"
   ],
-  "homepage": "https://github.com/onelegstudios/shape",
+  "homepage": "https://github.com/onelegdev/shape",
   "license": "MIT",
   "authors": [
     {
       "name": "Oneleggedswede",
-      "email": "oneleggedswede@onelegstudios.com",
+      "email": "oneleggedswede@onelegdev.com",
       "role": "Developer"
     }
   ],
   "support": {
-    "issues": "https://github.com/onelegstudios/shape/issues",
-    "source": "https://github.com/onelegstudios/shape",
-    "docs": "https://github.com/onelegstudios/shape/tree/main/docs"
+    "issues": "https://github.com/onelegdev/shape/issues",
+    "source": "https://github.com/onelegdev/shape",
+    "docs": "https://github.com/onelegdev/shape/tree/main/docs"
   },
   "require": {
     "php": "^8.3",
@@ -55,12 +55,12 @@
   },
   "autoload": {
     "psr-4": {
-      "Onelegstudios\\Shape\\": "src/"
+      "Onelegdev\\Shape\\": "src/"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "Onelegstudios\\Shape\\Tests\\": "tests/",
+      "Onelegdev\\Shape\\Tests\\": "tests/",
       "Workbench\\App\\": "workbench/app/",
       "Workbench\\Database\\Factories\\": "workbench/database/factories/",
       "Workbench\\Database\\Seeders\\": "workbench/database/seeders/"
@@ -117,10 +117,10 @@
   "extra": {
     "laravel": {
       "providers": [
-        "Onelegstudios\\Shape\\ShapeServiceProvider"
+        "Onelegdev\\Shape\\ShapeServiceProvider"
       ],
       "aliases": {
-        "Shape": "Onelegstudios\\Shape\\Facades\\Shape"
+        "Shape": "Onelegdev\\Shape\\Facades\\Shape"
       }
     }
   },

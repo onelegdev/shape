@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Shape\FeedbackChannel;
-use Onelegstudios\Shape\PendingToast;
+use Onelegdev\Shape\FeedbackChannel;
+use Onelegdev\Shape\PendingToast;
 
 function pendingToast(?string $heading = null): PendingToast
 {

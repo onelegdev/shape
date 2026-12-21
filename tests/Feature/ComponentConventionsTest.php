@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Shape\FoldSafety;
+use Onelegdev\Shape\FoldSafety;
 use Symfony\Component\Finder\Finder;
 
 /**

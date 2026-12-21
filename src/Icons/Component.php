@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Shape\Icons;
+namespace Onelegdev\Shape\Icons;
 
-use Onelegstudios\Shape\IconSet;
-use Onelegstudios\Shape\IconSlots;
+use Onelegdev\Shape\IconSet;
+use Onelegdev\Shape\IconSlots;
 
 /**
  * One generated icon component, as a string of Blade.

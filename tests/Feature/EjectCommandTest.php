@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Blade;
-use Onelegstudios\Shape\Tests\TestCase;
+use Onelegdev\Shape\Tests\TestCase;
 
 /**
  * The ejected components live in a process-unique directory, for the reason

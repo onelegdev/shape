@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Shape\Icons\Component;
-use Onelegstudios\Shape\Icons\IconSource;
-use Onelegstudios\Shape\IconSet;
-use Onelegstudios\Shape\IconSlots;
+use Onelegdev\Shape\Icons\Component;
+use Onelegdev\Shape\Icons\IconSource;
+use Onelegdev\Shape\IconSet;
+use Onelegdev\Shape\IconSlots;
 
 /**
  * The library's scale, which every set below is measured against.

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Shape\FeedbackChannel;
-use Onelegstudios\Shape\PendingConfirm;
+use Onelegdev\Shape\FeedbackChannel;
+use Onelegdev\Shape\PendingConfirm;
 
 function pendingConfirm(?string $message = null): PendingConfirm
 {

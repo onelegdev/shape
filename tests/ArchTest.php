@@ -12,9 +12,9 @@ arch('it will not use dd(), ddd(), env(), or exit()')
     ->each->not->toBeUsed();
 
 arch('the package source declares strict types')
-    ->expect('Onelegstudios\Shape')
+    ->expect('Onelegdev\Shape')
     ->toUseStrictTypes();
 
 arch('components stay anonymous so that blaze can fold them')
-    ->expect('Onelegstudios\Shape')
+    ->expect('Onelegdev\Shape')
     ->not->toExtend(Component::class);

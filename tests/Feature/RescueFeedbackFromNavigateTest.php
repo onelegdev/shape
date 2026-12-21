@@ -5,8 +5,8 @@ declare(strict_types=1);
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
-use Onelegstudios\Shape\FeedbackChannel;
-use Onelegstudios\Shape\Http\Middleware\RescueFeedbackFromNavigate;
+use Onelegdev\Shape\FeedbackChannel;
+use Onelegdev\Shape\Http\Middleware\RescueFeedbackFromNavigate;
 
 /**
  * Shapes a fake Livewire "update" response the same way the real one comes

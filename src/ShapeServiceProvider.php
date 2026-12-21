@@ -2,21 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Shape;
+namespace Onelegdev\Shape;
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Blaze\Blaze;
-use Onelegstudios\Shape\Console\Commands\DoctorCommand;
-use Onelegstudios\Shape\Console\Commands\EjectAllCommand;
-use Onelegstudios\Shape\Console\Commands\EjectCommand;
-use Onelegstudios\Shape\Console\Commands\EjectStatusCommand;
-use Onelegstudios\Shape\Console\Commands\IconAllCommand;
-use Onelegstudios\Shape\Console\Commands\IconCommand;
-use Onelegstudios\Shape\Console\Commands\IconReplaceCommand;
-use Onelegstudios\Shape\Console\Commands\IconStatusCommand;
-use Onelegstudios\Shape\Console\Commands\InstallCommand;
-use Onelegstudios\Shape\Http\Middleware\RescueFeedbackFromNavigate;
+use Onelegdev\Shape\Console\Commands\DoctorCommand;
+use Onelegdev\Shape\Console\Commands\EjectAllCommand;
+use Onelegdev\Shape\Console\Commands\EjectCommand;
+use Onelegdev\Shape\Console\Commands\EjectStatusCommand;
+use Onelegdev\Shape\Console\Commands\IconAllCommand;
+use Onelegdev\Shape\Console\Commands\IconCommand;
+use Onelegdev\Shape\Console\Commands\IconReplaceCommand;
+use Onelegdev\Shape\Console\Commands\IconStatusCommand;
+use Onelegdev\Shape\Console\Commands\InstallCommand;
+use Onelegdev\Shape\Http\Middleware\RescueFeedbackFromNavigate;
 
 class ShapeServiceProvider extends ServiceProvider
 {

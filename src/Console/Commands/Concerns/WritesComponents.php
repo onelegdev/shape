@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Shape\Console\Commands\Concerns;
+namespace Onelegdev\Shape\Console\Commands\Concerns;
 
 use Illuminate\Filesystem\Filesystem;
-use Onelegstudios\Shape\Registry;
+use Onelegdev\Shape\Registry;
 
 /**
  * Copy a resolved list of components into the application, and record what the

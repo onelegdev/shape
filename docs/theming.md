@@ -31,7 +31,7 @@ you declare after the import wins:
 
 ```css
 @import 'tailwindcss';
-@import '../../vendor/onelegstudios/shape/resources/css/shape.css';
+@import '../../vendor/onelegdev/shape/resources/css/shape.css';
 
 @theme {
     --radius-shape: 0.25rem;
@@ -54,7 +54,7 @@ your colours.
 ```css
 /* resources/css/app.css */
 @import 'tailwindcss';
-@import '../../vendor/onelegstudios/shape/resources/css/shape.css';
+@import '../../vendor/onelegdev/shape/resources/css/shape.css';
 
 /* Everything from here down wins. */
 ```
@@ -81,7 +81,7 @@ in the file from step 1.
 only one whose contrast was measured rather than assumed:
 
 ```css
-@import '../../vendor/onelegstudios/shape/resources/css/shape-seed.css';
+@import '../../vendor/onelegdev/shape/resources/css/shape-seed.css';
 
 :root {
     --shape-seed: oklch(52% 0.16 300);
@@ -289,8 +289,8 @@ an optional second stylesheet that derives the whole palette from a single value
 
 ```css
 @import 'tailwindcss';
-@import '../../vendor/onelegstudios/shape/resources/css/shape.css';
-@import '../../vendor/onelegstudios/shape/resources/css/shape-seed.css';
+@import '../../vendor/onelegdev/shape/resources/css/shape.css';
+@import '../../vendor/onelegdev/shape/resources/css/shape-seed.css';
 
 :root {
     --shape-seed: oklch(52% 0.16 300);

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Shape\ClassBuilder;
-use Onelegstudios\Shape\Facades\Shape;
+use Onelegdev\Shape\ClassBuilder;
+use Onelegdev\Shape\Facades\Shape;
 
 it('collects classes in the order they were added', function () {
     $classes = (new ClassBuilder('inline-flex'))->add('h-10 px-4');

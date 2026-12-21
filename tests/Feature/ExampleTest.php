@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Artisan;
-use Onelegstudios\Shape\Registry;
-use Onelegstudios\Shape\Shape;
+use Onelegdev\Shape\Registry;
+use Onelegdev\Shape\Shape;
 
 it('resolves the singleton', function () {
     expect(app(Shape::class))->toBeInstanceOf(Shape::class);

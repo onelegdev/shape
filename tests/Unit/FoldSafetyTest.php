@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Shape\FoldSafety;
+use Onelegdev\Shape\FoldSafety;
 
 it('reports the line a hazard is on in the file', function () {
     // The blocks that are excluded are blanked rather than removed, so a line

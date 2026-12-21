@@ -18,6 +18,13 @@
     anyway, so the moment Livewire, Alpine or plain JS sets the property, the
     dash appears.
 
+    `all` makes this the box that ticks every other one in its group — the
+    nearest `checkbox.group`, or the fieldset when there is none — and shows the
+    dash when only some are ticked. shape.js does the work; here it only marks
+    the input and keeps it out of the submission, since a select-all box is a
+    control rather than a value: it takes no `name` from the field and no
+    `value`.
+
     `size` moves the box, the tick inside it and the text beside it together. A
     box that grew and left its label at 14px would read as one control set next
     to another, rather than as a larger control.
@@ -30,6 +37,7 @@
     'tone' => null,
     'size' => 'base',
     'id' => null,
+    'all' => false,
 ])
 
 @aware([
@@ -40,14 +48,20 @@
 $field = $attributes->get('name') ?? $fieldName ?? $attributes->whereStartsWith('wire:model')->first();
 
 // A group of checkboxes shares one name, so the value is what separates them.
-$controlId = $id ?? (filled($field) && filled($value) ? $field.'-'.$value : $field);
+// The select-all box borrows the name for its id and nothing else.
+$controlId = $id ?? match (true) {
+    $all => filled($field) ? $field.'-all' : null,
+    filled($field) && filled($value) => $field.'-'.$value,
+    default => $field,
+};
 $describedBy = filled($description) && filled($controlId) ? $controlId.'-description' : null;
 
 $defaults = array_filter([
-    'name' => $field,
-    'value' => $value,
+    'name' => $all ? null : $field,
+    'value' => $all ? null : $value,
     'id' => $controlId,
     'aria-describedby' => $describedBy,
+    'data-shape-checkbox-all' => $all,
 ]);
 
 // Five boxes, 12px to 24px, with the tick, the gap and the text moving with

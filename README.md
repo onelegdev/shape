@@ -192,8 +192,8 @@ shape(); // or, if your application uses Alpine: Alpine.plugin(shape)
 It imports nothing and depends on nothing — not Alpine, and not Livewire. Modal
 and drawer are a `<dialog>`; dropdown, popover and tooltip use the `popover`
 attribute. The focus trap, the top layer, Escape, light dismiss and the scrim are
-the platform's, so what is left for a script is small. Tabs are the one component
-outside the overlays that reaches for it, and only in their panel-switching mode.
+the platform's, so what is left for a script is small. Outside the overlays, only
+tabs in their panel-switching mode and the select-all checkbox reach for it.
 See [docs/overlays.md](docs/overlays.md).
 
 ```blade

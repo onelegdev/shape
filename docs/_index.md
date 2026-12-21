@@ -104,7 +104,9 @@ shape(); // or, if you use Alpine: Alpine.plugin(shape)
 
 It imports nothing and depends on nothing — not Alpine, and not Livewire.
 Everything else in the library — including switches, checkboxes and the select —
-is markup and CSS.
+is markup and CSS, apart from the one checkbox that ticks the others: a
+[select-all](components/checkbox.md#select-all) box needs the script to reach
+its siblings, and without it is an ordinary checkbox.
 
 Overlays render and open without it, with three small exceptions listed in
 [Overlays](overlays.md#the-script). [Tabs](components/tabs.md) are the one

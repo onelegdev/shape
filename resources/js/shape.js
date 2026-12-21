@@ -6,7 +6,7 @@
 | light dismiss and Escape; `::backdrop` and `:has()` give the scrim and the
 | scroll lock. None of that is below.
 |
-| What is left is thirteen small jobs, wired as delegated listeners on the
+| What is left is fourteen small jobs, wired as delegated listeners on the
 | document rather than as per-element state:
 |
 |   1. a fallback for `command` / `commandfor`, for browsers that predate them
@@ -15,7 +15,7 @@
 |   4. keeping `aria-expanded` on a popover's trigger honest
 |   5. arrow-key movement between menu items
 |   6. arrow-key movement between tabs, and the panel swap that goes with it —
-|      one of the two jobs in here that are not overlays, and a reason a page
+|      one of the three jobs in here that are not overlays, and a reason a page
 |      with no overlays on it might still want this file
 |   7. showing and hiding tooltips, which are the one overlay a pointer opens
 |   8. placing every anchored overlay, which CSS anchor positioning was going to
@@ -27,8 +27,10 @@
 |  12. replaying whatever the server flashed into the session, as the same events
 |      it would have dispatched live
 |  13. hiding an avatar's photograph when it fails to arrive, so the letters
-|      underneath show rather than a broken-image icon over them — the other job
+|      underneath show rather than a broken-image icon over them — another job
 |      that is not an overlay
+|  14. a select-all checkbox, which ticks the boxes beside it and shows the
+|      dash when only some of them are ticked — the third
 |
 | plus a pair of window events so a Livewire component can open an overlay by
 | name.
@@ -67,6 +69,7 @@ export default function shape() {
     toasts()
     confirms()
     brokenPictures()
+    selectAll()
     livewireBridge()
 
     // Last, because it dispatches the events the two above have just started
@@ -888,6 +891,95 @@ function brokenPictures() {
     for (const img of document.querySelectorAll('[data-shape-avatar] img')) {
         if (img.complete && img.naturalWidth === 0) img.hidden = true
     }
+}
+
+/* -------------------------------------------------------- 14. select all */
+
+/*
+| A checkbox rendered with `all` speaks for the others in its scope: the nearest
+| `checkbox.group`, or the fieldset when there is no group, so the box can sit
+| above a horizontal row rather than in it.
+|
+| Ticking it ticks every enabled box; unticking it unticks them. A disabled box
+| keeps what the server gave it, and is left out of the count, so a locked-on
+| choice does not hold the select-all box at a dash nobody can clear.
+|
+| Each box it changes gets an `input` and a `change`, because setting `checked`
+| from script fires neither, and `wire:model` and every other listener only
+| hear what is dispatched. Those events come back through the listener below as
+| changes to members, which is why the state it writes is read once, before the
+| loop — the tally they trigger would otherwise flip it halfway through.
+|
+| Indeterminate is a property and not an attribute, so a page arrives with no
+| dash on it whatever is ticked. The sweep sets it on load, after a
+| `wire:navigate` swap, and after a form reset, which restores `checked` and
+| fires nothing on the boxes it restores. A server re-render that changes which
+| boxes are ticked is corrected by the next change, not before.
+*/
+const SELECT_ALL = '[data-shape-checkbox-all]'
+
+function selectAll() {
+    const scope = (box) => box.closest('[data-shape-checkbox-group], fieldset')
+
+    const members = (root) =>
+        [...root.querySelectorAll('input[type="checkbox"]')].filter((box) => !box.matches(SELECT_ALL) && !box.disabled)
+
+    const tally = (all) => {
+        const root = scope(all)
+
+        if (!root) return
+
+        const boxes = members(root)
+        const ticked = boxes.filter((box) => box.checked).length
+
+        all.checked = boxes.length > 0 && ticked === boxes.length
+        all.indeterminate = ticked > 0 && ticked < boxes.length
+    }
+
+    const sweep = (root = document) => root.querySelectorAll(SELECT_ALL).forEach(tally)
+
+    document.addEventListener('change', (event) => {
+        const box = event.target
+
+        if (!(box instanceof HTMLInputElement) || box.type !== 'checkbox') return
+
+        if (box.matches(SELECT_ALL)) {
+            const root = scope(box)
+            const checked = box.checked
+
+            if (!root) return
+
+            for (const member of members(root)) {
+                if (member.checked === checked) continue
+
+                member.checked = checked
+                member.dispatchEvent(new Event('input', { bubbles: true }))
+                member.dispatchEvent(new Event('change', { bubbles: true }))
+            }
+
+            tally(box)
+
+            return
+        }
+
+        for (const all of document.querySelectorAll(SELECT_ALL)) {
+            if (scope(all)?.contains(box)) tally(all)
+        }
+    })
+
+    document.addEventListener('reset', (event) => {
+        const form = event.target
+
+        if (form instanceof HTMLFormElement) setTimeout(() => sweep(form))
+    })
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => sweep(), { once: true })
+    } else {
+        sweep()
+    }
+
+    document.addEventListener('livewire:navigated', () => sweep())
 }
 
 /* ------------------------------------------------------------ the bridge */

@@ -9,6 +9,14 @@ a row that wraps, inside the fieldset and after its legend, so the legend stays
 above. The default, `vertical`, stacks them. The checkboxes still take their
 name from the field's `field-name`.
 
+### A select-all checkbox
+
+`<x-shape::checkbox all label="Every weekday" />` ticks and unticks every other
+box in its `checkbox.group`, or in its fieldset when there is no group, and
+shows the dash when only some of them are ticked. It submits nothing, and the
+boxes it changes fire `input` and `change`, so `wire:model` follows. It needs
+shape.js.
+
 ### One size scale, `xs` to `xl`
 
 Every component that takes a `size` now answers to the same five words —

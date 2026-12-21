@@ -56,12 +56,35 @@ the legend already names it. The checkboxes still take their name from
 The gaps — `gap-x-6 gap-y-2` in a row, `gap-2` in a stack — are written at zero
 specificity, so a `gap-*` class on the group wins without a flag.
 
+## Select all
+
+`all` makes a checkbox the one that ticks every other box in its group:
+
+@docs('preview', name: 'checkbox-select-all', layout: 'stack')
+
+It speaks for the nearest `checkbox.group` around it, or for the fieldset when
+there is no group — which is what lets it sit above a horizontal row, as it does
+here, rather than in it. Ticking it ticks every enabled box, unticking it
+unticks them, and when only some are ticked it shows the dash. Disabled boxes
+keep the state the server gave them and are left out of the count.
+
+It is a control rather than a value, so it takes no `name` from the field and
+no `value`, and nothing is submitted for it. Its id is `{name}-all`.
+
+The behaviour is in [shape.js](../_index.md#javascript); without it the box is an
+ordinary checkbox that changes nothing else. With it, the boxes it changes get
+`input` and `change` events, so `wire:model` sees every one of them. The dash is
+set when the page loads, after a `wire:navigate`, after a form reset and after
+every change; a Livewire re-render that changes which boxes are ticked is
+reflected at the next change.
+
 ## Indeterminate
 
 There is no `indeterminate` prop, because there could not be a working one:
 indeterminate is a DOM property rather than an attribute, so no server-rendered
 markup can set it. The glyph and its styling ship anyway, so the dash appears
-the moment anything sets the property:
+the moment anything sets the property. A [select-all](#select-all) box sets it
+for you; anything else can set it the same way:
 
 ```blade
 <x-shape::checkbox name="all" x-init="$el.indeterminate = @js($partial)" />
@@ -127,7 +150,8 @@ see [Overriding one](icon.md#overriding-one).
 | `description` | — | a second line under the label |
 | `tone` | `neutral` | `neutral`, `brand`, `accent`, `danger`, `info`, `success`, `warning` |
 | `value` | — | the submitted value; separates a group sharing one name |
-| `id` | `{name}-{value}` | the element id |
+| `id` | `{name}-{value}` | the element id; `{name}-all` with `all` |
+| `all` | `false` | ticks every box in its group or fieldset; submits nothing |
 
 `checked`, `disabled`, `required` and `wire:model` pass through to the
 `<input>`.

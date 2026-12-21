@@ -403,6 +403,23 @@ it('folds a checkbox group and still hands the field name past it', function () 
         ->toContain('id="days-tue"');
 });
 
+it('folds a select-all box without handing it the field name', function () {
+    $folded = array_count_values(foldedComponentsWhileRendering('static-checkbox-all'));
+
+    expect($folded)->toMatchArray([
+        'shape::field' => 1,
+        'shape::checkbox.group' => 1,
+        'shape::checkbox' => 3,
+    ]);
+
+    $html = view('static-checkbox-all')->render();
+
+    expect($html)
+        ->toContain('data-shape-checkbox-all')
+        ->toContain('id="days-all"')
+        ->and(substr_count($html, 'name="days"'))->toBe(2);
+});
+
 it('leaves nothing in the form fixture to resolve at runtime', function () {
     $fixture = __DIR__.'/../fixtures/views/static-form.blade.php';
 

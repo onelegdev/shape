@@ -107,6 +107,7 @@ which is blue whatever the brand becomes.
 | `select` / `select.option` | fold | `label`, `placeholder`, `size` / `label`, `value` |
 | `checkbox` / `radio` / `switch` | fold | `label`, `description`, `value`, `tone`, `size` (box, glyph, gap and text together — the switch's track is two knobs plus four pixels at every step) |
 | `checkbox.group` | fold | `orientation` (vertical\|horizontal, default `vertical`) — lays out the checkboxes in its slot; goes inside `<x-shape::field as="fieldset">` after the legend, so the legend stays above a horizontal row. Adds no `role` or name, since the fieldset is the group; a row wraps |
+| `checkbox all` | fold | select-all box: ticks/unticks every enabled checkbox in the nearest `checkbox.group`, else the fieldset, and shows the dash when some are ticked (shape.js). Takes no `name` or `value` — submits nothing; id `{name}-all`. Can sit above a horizontal group, inside the fieldset |
 | `modal` | fold | `name` (required), `heading`, `description`, `size`, `dismissible` |
 | `drawer` | fold | `name` (required), `side`, `heading`, `description`, `size` |
 | `dropdown` / `dropdown.trigger` / `dropdown.item` | fold | `name`, `placement` / `for` / `icon`, `tone`, `as` |

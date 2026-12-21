@@ -156,3 +156,49 @@ it('keeps the box on the first line at every step', function () {
             ->toContain('grid place-items-center pt-0.5');
     }
 });
+
+it('keeps a select-all box out of the submission', function () {
+    // It is a control rather than a value: a `name` from the field would post an
+    // extra entry into the group's array.
+    $html = Blade::render(<<<'BLADE'
+        <x-shape::field as="fieldset" field-name="days">
+            <x-shape::checkbox all label="Every weekday" />
+            <x-shape::checkbox value="mon" label="Monday" />
+        </x-shape::field>
+    BLADE);
+
+    expect($html)
+        ->toContain('data-shape-checkbox-all')
+        ->toContain('id="days-all"')
+        ->and(substr_count($html, 'name="days"'))->toBe(1);
+});
+
+it('ignores a value given to a select-all box', function () {
+    expect(Blade::render('<x-shape::checkbox all value="x" />'))
+        ->toContain('data-shape-checkbox-all')
+        ->not->toContain('value="x"')
+        ->not->toContain('name=');
+});
+
+it('marks only the select-all box', function () {
+    expect(Blade::render('<x-shape::checkbox name="days" value="mon" />'))
+        ->not->toContain('data-shape-checkbox-all');
+});
+
+it('ticks the boxes in scope and keeps the dash honest from shape.js', function () {
+    $js = (string) file_get_contents(__DIR__.'/../../resources/js/shape.js');
+
+    expect($js)
+        ->toContain('function selectAll()')
+        ->toContain("box.closest('[data-shape-checkbox-group], fieldset')")
+        ->toContain("member.dispatchEvent(new Event('input', { bubbles: true }))")
+        ->toContain('all.indeterminate = ticked > 0 && ticked < boxes.length')
+        // Read before the loop: the events it dispatches re-tally the box.
+        ->toContain('const checked = box.checked');
+});
+
+it('registers the select-all behaviour with the rest of them', function () {
+    $js = (string) file_get_contents(__DIR__.'/../../resources/js/shape.js');
+
+    expect($js)->toContain('    selectAll()');
+});

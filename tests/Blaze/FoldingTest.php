@@ -420,6 +420,24 @@ it('folds a select-all box without handing it the field name', function () {
         ->and(substr_count($html, 'name="days"'))->toBe(2);
 });
 
+it('folds checkbox cards in a group', function () {
+    $folded = array_count_values(foldedComponentsWhileRendering('static-checkbox-cards'));
+
+    expect($folded)->toMatchArray([
+        'shape::field' => 1,
+        'shape::checkbox.group' => 1,
+        'shape::checkbox' => 2,
+    ]);
+
+    $html = view('static-checkbox-cards')->render();
+
+    expect($html)
+        ->toContain('id="channels-email"')
+        // The group's own `:has()` classes name the attribute too, so count it
+        // only where it stands as an attribute.
+        ->and(preg_match_all('/\sdata-shape-checkbox-card\s/', $html))->toBe(2);
+});
+
 it('leaves nothing in the form fixture to resolve at runtime', function () {
     $fixture = __DIR__.'/../fixtures/views/static-form.blade.php';
 

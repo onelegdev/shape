@@ -21,6 +21,12 @@
     The gaps are written at zero specificity, so a `gap-*` at the call site wins
     on its own.
 
+    A group of cards closes up. Cards carry their own edges, so the separation a
+    row of bare boxes needs from a wide gap the cards already have; a 24px gap
+    between bordered surfaces reads as two sets rather than one. The group
+    learns this from its children through `:has()`, so nothing is passed down
+    and nothing has to agree.
+
     `@aware` walks past this component to the field, so a checkbox inside it
     still takes its name from `field-name` — nothing here has to pass it on.
 --}}
@@ -32,11 +38,22 @@
 @php
 $horizontal = $orientation === 'horizontal';
 
+// The bare and the card gaps are exclusive rather than one overriding the
+// other: both sit at zero specificity, and two rules that tie would be settled
+// by whichever Tailwind happened to emit last.
+$bare = '[:where(&:not(:has(>[data-shape-checkbox-card])))]';
+$cards = '[:where(&:has(>[data-shape-checkbox-card]))]';
+
 $classes = Shape::classes()
     ->add('flex')
     ->add($horizontal
-        ? 'flex-row flex-wrap items-start [:where(&)]:gap-x-6 [:where(&)]:gap-y-2'
-        : 'flex-col [:where(&)]:gap-2');
+        ? "flex-row flex-wrap items-start {$bare}:gap-x-6 {$bare}:gap-y-2"
+        : "flex-col {$bare}:gap-2")
+    ->add("{$cards}:gap-3")
+
+    // Sharing the width is a row's business. In a column the flex axis is the
+    // height, and a basis there would stretch every card to 12rem tall.
+    ->add($horizontal ? '[&>[data-shape-checkbox-card]]:flex-1 [&>[data-shape-checkbox-card]]:basis-48' : '');
 @endphp
 
 <div

@@ -28,6 +28,29 @@
     `size` moves the box, the tick inside it and the text beside it together. A
     box that grew and left its label at 14px would read as one control set next
     to another, rather than as a larger control.
+
+    `card` draws the whole label as a bordered surface, for a choice that needs
+    room to explain itself: a plan, a permission, a feature. The box stays where
+    it was and the card around it is the target, so a press anywhere on it
+    ticks the box. Ticked, the border takes the tone; focused, the ring moves
+    from the box to the card, because a ring around a 16px square inside a
+    300px target points at the wrong thing. It is a prop on each box rather
+    than one on the group, because `@aware` would accept a `variant` from any
+    ancestor that happened to have one.
+
+    `indicator` says where a card draws its box: `start`, `end`, or `none` at
+    all. The box moves with `order` rather than in the markup, so the input
+    stays first in the label for anything reading it. `none` hides the box from
+    sight only — the input is still there, still focusable and still submitted,
+    and the card's border and ring are what show it is ticked. Without `card`
+    the prop is ignored: a bare label with no box would be text that toggles
+    something no one can see.
+
+    `icon` puts a glyph in a card, between the box and the text, so it leads the
+    card whichever side the box is on. It is muted at rest and takes the tone
+    once the box is ticked, which with `indicator="none"` makes it part of how
+    the state shows. `icon-size` follows `size` unless it is named, as it does
+    on the alert and the empty state. Like `indicator`, it is a card's alone.
 --}}
 
 @props([
@@ -38,6 +61,10 @@
     'size' => 'base',
     'id' => null,
     'all' => false,
+    'card' => false,
+    'indicator' => 'start',
+    'icon' => null,
+    'iconSize' => null,
 ])
 
 @aware([
@@ -77,13 +104,21 @@ $defaults = array_filter([
 //
 // The `pt-0.5` under the wrapper is not in here, because it does not move: half
 // the difference between the line and the box is two pixels at every step.
-[$boxSize, $glyphBox, $glyphDrawing, $gap, $type] = match ($size) {
-    'xs' => ['size-3', 'size-2.5', 'xs', 'gap-1.5', 'text-xs'],
-    'sm' => ['size-3.5', 'size-3', 'xs', 'gap-2', 'text-sm'],
-    'lg' => ['size-5', 'size-4', 'sm', 'gap-3', 'text-base'],
-    'xl' => ['size-6', 'size-5', 'sm', 'gap-3.5', 'text-lg'],
-    default => ['size-4', 'size-3.5', 'xs', 'gap-2.5', 'text-sm'],
+//
+// A card's inset moves on the same scale, so a larger box is not left pressed
+// against the edge of a card sized for a smaller one.
+//
+// So does a card's icon, one step behind the text: an icon the height of the
+// label's line, not of the label and its description together.
+[$boxSize, $glyphBox, $glyphDrawing, $gap, $type, $inset, $iconStep] = match ($size) {
+    'xs' => ['size-3', 'size-2.5', 'xs', 'gap-1.5', 'text-xs', 'p-2.5', 'xs'],
+    'sm' => ['size-3.5', 'size-3', 'xs', 'gap-2', 'text-sm', 'p-3', 'xs'],
+    'lg' => ['size-5', 'size-4', 'sm', 'gap-3', 'text-base', 'p-4', 'sm'],
+    'xl' => ['size-6', 'size-5', 'sm', 'gap-3.5', 'text-lg', 'p-5', 'base'],
+    default => ['size-4', 'size-3.5', 'xs', 'gap-2.5', 'text-sm', 'p-3.5', 'sm'],
 };
+
+$iconSize ??= $iconStep;
 
 $box = Shape::classes()
     ->add('peer col-start-1 row-start-1 appearance-none')
@@ -93,30 +128,70 @@ $box = Shape::classes()
     ->add('[:where(&)]:bg-white dark:[:where(&)]:bg-shape-900')
     ->add('checked:border-transparent checked:bg-[var(--shape-tone)]')
     ->add('indeterminate:border-transparent indeterminate:bg-[var(--shape-tone)]')
-    ->add('focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--shape-ring)]')
+    ->add($card ? 'outline-none' : 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--shape-ring)]')
     ->add('disabled:cursor-not-allowed disabled:opacity-50')
     ->add('aria-invalid:border-shape-danger-500');
+
+// The surface is the card's own, not the `card` component's: that one is an
+// elevated panel, and a set of choices stacked on a form wants a flat border
+// that the tone can take over. Border, background and radius are written at
+// zero specificity, so a rule of your own wins on its own.
+$wrapper = $card
+    ? Shape::classes()
+        ->add('group flex self-stretch items-start cursor-pointer '.$gap.' '.$inset)
+        ->add('[:where(&)]:rounded-shape [:where(&)]:border [:where(&)]:border-shape-200 dark:[:where(&)]:border-shape-700')
+        ->add('[:where(&)]:bg-white dark:[:where(&)]:bg-shape-900')
+        ->add('transition-colors duration-100')
+        ->add('has-enabled:hover:bg-shape-50 dark:has-enabled:hover:bg-shape-800')
+        ->add('has-checked:border-[var(--shape-tone)] has-checked:ring-1 has-checked:ring-[var(--shape-tone)]')
+        ->add('has-indeterminate:border-[var(--shape-tone)] has-indeterminate:ring-1 has-indeterminate:ring-[var(--shape-tone)]')
+        ->add('has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[var(--shape-ring)]')
+        ->add('has-aria-invalid:border-shape-danger-500')
+        ->add('has-disabled:cursor-not-allowed')
+    : 'group inline-flex items-start '.$gap.' has-disabled:cursor-not-allowed';
+
+$indicatorAt = $card ? $indicator : 'start';
+
+$indicatorClasses = match ($indicatorAt) {
+    'end' => 'grid place-items-center pt-0.5 order-last',
+    'none' => 'sr-only',
+    default => 'grid place-items-center pt-0.5',
+};
+
+// In a card the text takes the room the box leaves, which is what pushes an
+// `end` box to the far edge.
+$textClasses = 'flex flex-col gap-0.5 group-has-disabled:opacity-50'.($card ? ' flex-1 min-w-0' : '');
 
 $glyph = 'col-start-1 row-start-1 pointer-events-none '.$glyphBox.' text-[color:var(--shape-tone-fg)] opacity-0';
 @endphp
 
 <label
-    class="group inline-flex items-start {{ $gap }} has-disabled:cursor-not-allowed"
+    class="{{ $wrapper }}"
     data-shape-checkbox
+    @if ($card) data-shape-checkbox-card @endif
+    @if ($card) data-shape-indicator="{{ $indicatorAt }}" @endif
     data-shape-size="{{ $size }}"
     data-shape-tone="{{ $tone ?? 'neutral' }}"
 >
-    <span class="grid place-items-center pt-0.5">
+    <span class="{{ $indicatorClasses }}">
         <input type="checkbox" {{ $attributes->merge($defaults)->class($box) }} data-shape-control />
         <x-shape::icon.shape-checked :size="$glyphDrawing" class="{{ $glyph }} peer-checked:opacity-100" />
         <x-shape::icon.shape-indeterminate :size="$glyphDrawing" class="{{ $glyph }} peer-indeterminate:opacity-100" />
     </span>
 
+    @if ($card && filled($icon))
+        <x-shape::icon
+            :name="$icon"
+            :size="$iconSize"
+            class="text-[color:var(--shape-fg-muted)] transition-colors duration-100 group-has-checked:text-[color:var(--shape-tone)] group-has-disabled:opacity-50"
+        />
+    @endif
+
     @if (filled($label))
         {{-- `peer-` cannot reach here: the input is nested one level down, and a
              peer has to be a previous sibling. The label is dimmed from the
              wrapper instead. --}}
-        <span class="flex flex-col gap-0.5 group-has-disabled:opacity-50">
+        <span class="{{ $textClasses }}">
             <span class="{{ $type }} font-medium text-[color:var(--shape-fg)]">{{ $label }}</span>
 
             @if (filled($description))

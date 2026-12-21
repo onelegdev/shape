@@ -2,6 +2,17 @@
 
 ## [Unreleased](https://github.com/onelegdev/shape/compare/v0.1.0...HEAD)
 
+### Checkbox cards
+
+`<x-shape::checkbox card>` draws the checkbox and its label as a bordered card
+that is pressable anywhere, for choices that carry a description. Ticked, the
+border takes the tone; focused, the ring goes around the card rather than the
+box. `indicator="end"` puts the box on the far side of the card and
+`indicator="none"` hides it, leaving the border to show the state. `icon` puts a
+glyph before the text that takes the tone once ticked. Inside a
+`checkbox.group` the cards close up to a 12px gap, and in a horizontal row they
+share the width.
+
 ### Checkbox groups side by side
 
 `<x-shape::checkbox.group orientation="horizontal">` lays a set of checkboxes in

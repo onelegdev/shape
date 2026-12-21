@@ -68,6 +68,56 @@ the legend already names it. The checkboxes still take their name from
 The gaps — `gap-x-6 gap-y-2` in a row, `gap-2` in a stack — are written at zero
 specificity, so a `gap-*` class on the group wins without a flag.
 
+## Cards
+
+`card` draws the box and its label as a bordered card, for choices that need a
+description to be made:
+
+@docs('preview', name: 'checkbox-cards', layout: 'stack')
+
+The whole card is the `<label>`, so a press anywhere on it ticks the box. Ticked,
+the border takes the [tone](#tones); focused, the ring goes around the card
+rather than the box, since the card is what was pressed. The inset moves with
+`size`.
+
+Inside a `checkbox.group` the cards close up to `gap-3`, and in a horizontal row
+they share the width, each at least 12rem before the row wraps:
+
+@docs('preview', name: 'checkbox-cards-horizontal', layout: 'stack')
+
+### Where the box goes
+
+`indicator` moves a card's box to the `end`, or takes it away with `none`:
+
+@docs('preview', name: 'checkbox-cards-indicator', layout: 'stack')
+
+The box moves with CSS `order`, so the input stays first in the label for a
+screen reader. `none` hides the box from sight only: the input is still
+focusable and still submitted, and the card's border and ring show that it is
+ticked. Without `card` the prop is ignored, since a label with no box would
+toggle something nobody can see.
+
+### Icons
+
+`icon` puts a glyph in the card, between the box and the text, so it leads the
+card on whichever side the box sits:
+
+@docs('preview', name: 'checkbox-cards-icon', layout: 'stack')
+
+It takes any name the [icon](icon.md) component takes. The glyph is muted until
+the box is ticked and then takes the tone, which with `indicator="none"` makes it
+part of how the state shows. `icon-size` follows `size` unless you name it. Like
+`indicator`, it applies to cards only.
+
+`card` goes on each checkbox rather than on the group. The group would have to
+hand it down through `@aware`, which accepts a prop from any ancestor with the
+same name, so an unrelated `variant` further up the page could turn every box
+into a card. The group finds the cards through `:has()` instead, to close its
+gap.
+
+The border, the background and the radius are written at zero specificity, so
+a rule of your own on `[data-shape-checkbox-card]` wins without a flag.
+
 ## Select all
 
 `all` makes a checkbox the one that ticks every other box in its group:
@@ -176,6 +226,10 @@ see [Overriding one](icon.md#overriding-one).
 | `value` | — | the submitted value; separates a group sharing one name |
 | `id` | `{name}-{value}` | the element id; `{name}-all` with `all` |
 | `all` | `false` | ticks every box in its group or fieldset; submits nothing |
+| `card` | `false` | draws the box and its label as a bordered card |
+| `indicator` | `start` | `start`, `end`, `none` — where a card draws its box |
+| `icon` | — | an icon name, drawn in a card before the text |
+| `icon-size` | follows `size` | `xs`, `sm`, `base`, `lg`, `xl` |
 
 `checked`, `disabled`, `required` and `wire:model` pass through to the
 `<input>`.

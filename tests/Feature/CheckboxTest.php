@@ -208,3 +208,126 @@ it('registers the select-all behaviour with the rest of them', function () {
 
     expect($js)->toContain('    selectAll()');
 });
+
+it('draws an inline label unless asked for a card', function () {
+    $html = Blade::render('<x-shape::checkbox name="terms" label="Terms" />');
+
+    expect($html)
+        ->toContain('inline-flex')
+        ->not->toContain('data-shape-checkbox-card');
+});
+
+it('draws the label as a bordered card when asked', function () {
+    $html = Blade::render('<x-shape::checkbox card name="plan" value="pro" label="Pro" description="For teams." />');
+
+    expect($html)
+        ->toContain('data-shape-checkbox-card')
+        ->toContain('[:where(&amp;)]:border')
+        ->toContain('has-checked:border-[var(--shape-tone)]')
+        ->toContain('id="plan-pro"')
+        ->toContain('aria-describedby="plan-pro-description"');
+});
+
+it('moves the focus ring from the box to the card', function () {
+    $card = Blade::render('<x-shape::checkbox card name="plan" />');
+    $bare = Blade::render('<x-shape::checkbox name="plan" />');
+
+    expect($card)
+        ->toContain('has-focus-visible:outline-2')
+        ->not->toContain(' focus-visible:outline-2');
+
+    expect($bare)
+        ->toContain('focus-visible:outline-2')
+        ->not->toContain('has-focus-visible:');
+});
+
+it('pads a card from the size scale', function (string $size, string $inset) {
+    expect(Blade::render("<x-shape::checkbox card size=\"{$size}\" name=\"plan\" />"))->toContain($inset);
+})->with([
+    ['xs', 'p-2.5'],
+    ['sm', 'p-3'],
+    ['base', 'p-3.5'],
+    ['lg', 'p-4'],
+    ['xl', 'p-5'],
+]);
+
+it('shares the width between cards in a row and leaves their height alone in a column', function () {
+    $row = Blade::render('<x-shape::checkbox.group orientation="horizontal"><x-shape::checkbox card name="a" /></x-shape::checkbox.group>');
+    $column = Blade::render('<x-shape::checkbox.group><x-shape::checkbox card name="a" /></x-shape::checkbox.group>');
+
+    expect($row)->toContain(e('[&>[data-shape-checkbox-card]]:basis-48'));
+    expect($column)->not->toContain('basis-');
+});
+
+it('closes a group up when it holds cards, without the two gaps tying', function () {
+    $html = Blade::render('<x-shape::checkbox.group orientation="horizontal"><x-shape::checkbox card name="a" /></x-shape::checkbox.group>');
+
+    expect($html)
+        ->toContain(e('[:where(&:has(>[data-shape-checkbox-card]))]:gap-3'))
+        ->toContain(e('[:where(&:not(:has(>[data-shape-checkbox-card])))]:gap-x-6'));
+});
+
+it('draws a card\'s box at the start by default', function () {
+    $html = Blade::render('<x-shape::checkbox card name="plan" label="Pro" />');
+
+    expect($html)
+        ->toContain('data-shape-indicator="start"')
+        ->not->toContain('order-last')
+        ->not->toContain('sr-only');
+});
+
+it('moves a card\'s box to the end without moving it in the markup', function () {
+    $html = Blade::render('<x-shape::checkbox card indicator="end" name="plan" label="Pro" />');
+
+    expect($html)
+        ->toContain('data-shape-indicator="end"')
+        ->toContain('order-last')
+        ->and(strpos($html, '<input'))->toBeLessThan(strpos($html, '>Pro<'));
+});
+
+it('hides a card\'s box from sight but keeps the input', function () {
+    $html = Blade::render('<x-shape::checkbox card indicator="none" name="plan" value="pro" label="Pro" />');
+
+    expect($html)
+        ->toContain('data-shape-indicator="none"')
+        ->toContain('<span class="sr-only">')
+        ->toContain('type="checkbox"')
+        ->toContain('name="plan"')
+        ->toContain('has-focus-visible:outline-2');
+});
+
+it('ignores indicator on a checkbox that is not a card', function () {
+    $html = Blade::render('<x-shape::checkbox indicator="none" name="plan" label="Pro" />');
+
+    expect($html)
+        ->not->toContain('sr-only')
+        ->not->toContain('data-shape-indicator');
+});
+
+it('puts an icon in a card between the box and the text', function () {
+    $html = Blade::render('<x-shape::checkbox card icon="shape-user" name="role" value="member" label="Member" />');
+
+    expect($html)->toContain('data-shape-icon');
+
+    // The box's own two glyphs come first, then the card's icon, then the text.
+    expect(strrpos($html, 'data-shape-icon'))
+        ->toBeGreaterThan(strpos($html, '<input'))
+        ->toBeLessThan(strpos($html, '>Member<'));
+});
+
+it('tints a card icon with the tone once the box is ticked', function () {
+    expect(Blade::render('<x-shape::checkbox card icon="shape-user" name="role" />'))
+        ->toContain('group-has-checked:text-[color:var(--shape-tone)]');
+});
+
+it('sizes a card icon from size unless icon-size is named', function () {
+    $base = Blade::render('<x-shape::checkbox card icon="shape-user" name="role" />');
+    $named = Blade::render('<x-shape::checkbox card icon="shape-user" icon-size="lg" name="role" />');
+
+    expect($base)->toContain('viewBox="0 0 20 20"');
+    expect($named)->toContain('[:where(&amp;)]:size-8');
+});
+
+it('leaves the icon off a checkbox that is not a card', function () {
+    expect(substr_count(Blade::render('<x-shape::checkbox icon="shape-user" name="role" />'), 'data-shape-icon'))->toBe(2);
+});

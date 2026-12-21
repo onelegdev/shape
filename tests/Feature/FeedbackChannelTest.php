@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Session;
-use Onelegstudios\Shape\Facades\Shape;
-use Onelegstudios\Shape\FeedbackChannel;
+use Onelegdev\Shape\Facades\Shape;
+use Onelegdev\Shape\FeedbackChannel;
 
 /**
  * Stands in for the Livewire component the channel dispatches through.

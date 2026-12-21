@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Shape\IconSlots;
-use Onelegstudios\Shape\Tests\TestCase;
+use Onelegdev\Shape\IconSlots;
+use Onelegdev\Shape\Tests\TestCase;
 
 beforeAll(function () {
     TestCase::$componentsPath = sys_get_temp_dir().'/shape-doctor-'.getmypid();

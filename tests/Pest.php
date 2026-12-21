@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 use Illuminate\Filesystem\Filesystem;
-use Onelegstudios\Shape\Tests\BlazeTestCase;
-use Onelegstudios\Shape\Tests\TestCase;
+use Onelegdev\Shape\Tests\BlazeTestCase;
+use Onelegdev\Shape\Tests\TestCase;
 
 uses(TestCase::class)->in(__DIR__.'/Feature', __DIR__.'/Unit');
 

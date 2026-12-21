@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Artisan;
-use Onelegstudios\Shape\Registry;
+use Onelegdev\Shape\Registry;
 
 /**
  * The bundled skill is written from the registry, and drifts silently otherwise.
@@ -39,7 +39,7 @@ it('names only commands that exist', function () {
 });
 
 it('points at packaged files that exist', function () {
-    preg_match_all('#^- `vendor/onelegstudios/shape/([^`]+)`#m', boostSkill(), $matches);
+    preg_match_all('#^- `vendor/onelegdev/shape/([^`]+)`#m', boostSkill(), $matches);
 
     expect($matches[1])->not->toBeEmpty();
 
@@ -54,9 +54,9 @@ it('points at packaged files that exist', function () {
  * says so — the directory is simply not there.
  */
 it('links documentation on GitHub rather than in the vendor directory', function () {
-    expect(boostSkill())->not->toContain('vendor/onelegstudios/shape/docs/');
+    expect(boostSkill())->not->toContain('vendor/onelegdev/shape/docs/');
 
-    preg_match_all('#https://github\.com/onelegstudios/shape/blob/main/(\S+?)\)#', boostSkill(), $matches);
+    preg_match_all('#https://github\.com/onelegdev/shape/blob/main/(\S+?)\)#', boostSkill(), $matches);
 
     expect($matches[1])->not->toBeEmpty();
 

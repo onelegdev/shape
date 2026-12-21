@@ -15,7 +15,7 @@ use League\CommonMark\Extension\DisallowedRawHtml\DisallowedRawHtmlExtension;
 use League\CommonMark\Extension\Footnote\FootnoteExtension;
 use League\CommonMark\Extension\GithubFlavoredMarkdownExtension;
 use League\CommonMark\MarkdownConverter;
-use Onelegstudios\Shape\Facades\Shape;
+use Onelegdev\Shape\Facades\Shape;
 
 use function Orchestra\Testbench\package_path;
 

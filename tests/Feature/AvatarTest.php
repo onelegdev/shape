@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Blade;
-use Onelegstudios\Shape\IconSlots;
+use Onelegdev\Shape\IconSlots;
 
 it('renders a picture when it has one and initials when it does not', function () {
     expect(Blade::render('<x-shape::avatar src="/ada.jpg" alt="Ada Lovelace" />'))

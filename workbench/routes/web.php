@@ -4,7 +4,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\MessageBag;
 use Illuminate\Support\ViewErrorBag;
-use Onelegstudios\Shape\Facades\Shape;
+use Onelegdev\Shape\Facades\Shape;
 
 // The gallery is served twice, because the seed layer is an optional import
 // rather than a setting: /  is shape.css on its own, /seed adds shape-seed.css.

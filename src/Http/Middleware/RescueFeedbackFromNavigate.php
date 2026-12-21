@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Shape\Http\Middleware;
+namespace Onelegdev\Shape\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Onelegstudios\Shape\FeedbackChannel;
+use Onelegdev\Shape\FeedbackChannel;
 use Symfony\Component\HttpFoundation\Response;
 
 /**

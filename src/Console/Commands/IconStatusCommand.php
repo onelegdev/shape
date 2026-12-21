@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Shape\Console\Commands;
+namespace Onelegdev\Shape\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
 use InvalidArgumentException;
-use Onelegstudios\Shape\Console\Commands\Concerns\ResolvesIconSets;
-use Onelegstudios\Shape\Icons\IconSource;
-use Onelegstudios\Shape\IconSet;
+use Onelegdev\Shape\Console\Commands\Concerns\ResolvesIconSets;
+use Onelegdev\Shape\Icons\IconSource;
+use Onelegdev\Shape\IconSet;
 use RuntimeException;
 
 /**

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Shape\Icons;
+namespace Onelegdev\Shape\Icons;
 
 /**
  * Where the icon commands read drawings from.

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Shape\IconSet;
-use Onelegstudios\Shape\IconSlots;
+use Onelegdev\Shape\IconSet;
+use Onelegdev\Shape\IconSlots;
 
 /**
  * The library's scale, which is the same one for every set below — that being

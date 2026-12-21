@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Shape\Console\Commands\Concerns;
+namespace Onelegdev\Shape\Console\Commands\Concerns;
 
 use Illuminate\Filesystem\Filesystem;
 use InvalidArgumentException;
-use Onelegstudios\Shape\Icons\DirectorySource;
-use Onelegstudios\Shape\Icons\GitHubSource;
-use Onelegstudios\Shape\Icons\IconSource;
-use Onelegstudios\Shape\Icons\NpmSource;
-use Onelegstudios\Shape\IconSet;
+use Onelegdev\Shape\Icons\DirectorySource;
+use Onelegdev\Shape\Icons\GitHubSource;
+use Onelegdev\Shape\Icons\IconSource;
+use Onelegdev\Shape\Icons\NpmSource;
+use Onelegdev\Shape\IconSet;
 
 /**
  * The questions every icon command has to answer before it can do its work.

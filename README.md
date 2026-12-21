@@ -3,11 +3,11 @@
 </div>
 
 <p align="center">
-    <a href="https://packagist.org/packages/onelegstudios/shape"><img src="https://img.shields.io/packagist/v/onelegstudios/shape.svg?style=flat-square" alt="Packagist"></a>
-    <a href="https://packagist.org/packages/onelegstudios/shape"><img src="https://img.shields.io/packagist/php-v/onelegstudios/shape.svg?style=flat-square" alt="PHP from Packagist"></a>
-    <a href="https://packagist.org/packages/onelegstudios/shape"><img src="https://badge.laravel.cloud/badge/onelegstudios/shape?style=flat" alt="Laravel versions"></a>
-    <a href="https://github.com/onelegstudios/shape/actions"><img alt="GitHub Workflow Status (main)" src="https://img.shields.io/github/actions/workflow/status/onelegstudios/shape/tests.yml?branch=main&label=Tests&style=flat-square"></a>
-    <a href="https://packagist.org/packages/onelegstudios/shape"><img src="https://img.shields.io/packagist/dt/onelegstudios/shape.svg?style=flat-square" alt="Total Downloads"></a>
+    <a href="https://packagist.org/packages/onelegdev/shape"><img src="https://img.shields.io/packagist/v/onelegdev/shape.svg?style=flat-square" alt="Packagist"></a>
+    <a href="https://packagist.org/packages/onelegdev/shape"><img src="https://img.shields.io/packagist/php-v/onelegdev/shape.svg?style=flat-square" alt="PHP from Packagist"></a>
+    <a href="https://packagist.org/packages/onelegdev/shape"><img src="https://badge.laravel.cloud/badge/onelegdev/shape?style=flat" alt="Laravel versions"></a>
+    <a href="https://github.com/onelegdev/shape/actions"><img alt="GitHub Workflow Status (main)" src="https://img.shields.io/github/actions/workflow/status/onelegdev/shape/tests.yml?branch=main&label=Tests&style=flat-square"></a>
+    <a href="https://packagist.org/packages/onelegdev/shape"><img src="https://img.shields.io/packagist/dt/onelegdev/shape.svg?style=flat-square" alt="Total Downloads"></a>
 </p>
 
 Shape the interface. Predictable Blade UI components for Livewire applications.
@@ -20,7 +20,7 @@ at compile time.
 You can install the package via Composer:
 
 ```bash
-composer require onelegstudios/shape
+composer require onelegdev/shape
 php artisan shape:install
 ```
 
@@ -94,7 +94,7 @@ Import the design tokens after Tailwind in your application stylesheet:
 
 ```css
 @import "tailwindcss";
-@import "../../vendor/onelegstudios/shape/resources/css/shape.css";
+@import "../../vendor/onelegdev/shape/resources/css/shape.css";
 ```
 
 The token file declares `@source "../views"`, so your Tailwind build scans the
@@ -131,7 +131,7 @@ rather than copied, so retinting Tailwind's own colours retints Shape with them.
 
 ```css
 @import "tailwindcss";
-@import "../../vendor/onelegstudios/shape/resources/css/shape.css";
+@import "../../vendor/onelegdev/shape/resources/css/shape.css";
 
 @theme {
     --color-shape-brand-700: oklch(45.7% 0.24 277.023);
@@ -143,7 +143,7 @@ Or derive the brand and the neutrals from one colour, with an optional second
 stylesheet:
 
 ```css
-@import "../../vendor/onelegstudios/shape/resources/css/shape-seed.css";
+@import "../../vendor/onelegdev/shape/resources/css/shape-seed.css";
 
 :root {
     --shape-seed: oklch(52% 0.16 300);
@@ -184,7 +184,7 @@ One file, for the overlays, the feedback channel, and the keyboard behaviour of
 a tab strip:
 
 ```js
-import shape from "../../vendor/onelegstudios/shape/resources/js/shape.js";
+import shape from "../../vendor/onelegdev/shape/resources/js/shape.js";
 
 shape(); // or, if your application uses Alpine: Alpine.plugin(shape)
 ```
@@ -320,7 +320,7 @@ Thank you for considering contributing to Shape! Please review our [contributing
 
 ## Credits
 
-- [Oneleggedswede](https://github.com/onelegstudios)
+- [Oneleggedswede](https://github.com/onelegdev)
 - [All Contributors](../../contributors)
 
 ## License

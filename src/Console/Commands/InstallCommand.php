@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Shape\Console\Commands;
+namespace Onelegdev\Shape\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
@@ -51,7 +51,7 @@ class InstallCommand extends Command
     /**
      * The line that pulls in the design tokens.
      */
-    protected string $import = "@import '../../vendor/onelegstudios/shape/resources/css/shape.css';";
+    protected string $import = "@import '../../vendor/onelegdev/shape/resources/css/shape.css';";
 
     /**
      * Execute the console command.
@@ -120,7 +120,7 @@ class InstallCommand extends Command
 
         $snippet = <<<'JS'
 
-        import shape from '../../vendor/onelegstudios/shape/resources/js/shape.js'
+        import shape from '../../vendor/onelegdev/shape/resources/js/shape.js'
 
         shape()
         JS;

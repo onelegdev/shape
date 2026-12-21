@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Blade;
-use Onelegstudios\Shape\IconSlots;
+use Onelegdev\Shape\IconSlots;
 
 it('renders an icon directly', function () {
     $html = Blade::render('<x-shape::icon.shape-checked />');

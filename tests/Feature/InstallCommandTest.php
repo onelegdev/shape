@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Http;
-use Onelegstudios\Shape\Tests\TestCase;
+use Onelegdev\Shape\Tests\TestCase;
 
 beforeAll(function () {
     // Both are the skeleton's by default, and the skeleton lives in `vendor/`:
@@ -100,7 +100,7 @@ function aFetchableSet(): string
     }
 
     config()->set('shape.icon_sets.'.$name, [
-        'repo' => 'onelegstudios/'.$name,
+        'repo' => 'onelegdev/'.$name,
         'ref' => 'main',
         'path' => 'icons',
         'notice' => 'A set that exists for this test.',
@@ -137,7 +137,7 @@ it('imports the tokens after tailwind', function () {
     // overwritten by the theme they exist to override.
     expect(file_get_contents($this->css))->toBe(implode("\n", [
         "@import 'tailwindcss';",
-        "@import '../../vendor/onelegstudios/shape/resources/css/shape.css';",
+        "@import '../../vendor/onelegdev/shape/resources/css/shape.css';",
         '',
         '.something { color: red; }',
         '',
@@ -150,7 +150,7 @@ it('registers the script', function () {
     $this->artisan('shape:install', ['--css' => $this->css, '--js' => $this->js, '--icons' => 'hero'])->assertSuccessful();
 
     expect(file_get_contents($this->js))
-        ->toContain("import shape from '../../vendor/onelegstudios/shape/resources/js/shape.js'")
+        ->toContain("import shape from '../../vendor/onelegdev/shape/resources/js/shape.js'")
         ->toContain('shape()');
 });
 

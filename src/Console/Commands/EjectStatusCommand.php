@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Shape\Console\Commands;
+namespace Onelegdev\Shape\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Filesystem\Filesystem;
-use Onelegstudios\Shape\Console\Commands\Concerns\EjectsComponents;
-use Onelegstudios\Shape\Registry;
+use Onelegdev\Shape\Console\Commands\Concerns\EjectsComponents;
+use Onelegdev\Shape\Registry;
 
 /**
  * Report how ejected components differ from the package.

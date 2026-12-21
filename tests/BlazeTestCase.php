@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Shape\Tests;
+namespace Onelegdev\Shape\Tests;
 
 use Livewire\Blaze\BlazeServiceProvider;
 

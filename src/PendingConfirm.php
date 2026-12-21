@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Shape;
+namespace Onelegdev\Shape;
 
 /**
  * A confirmation, being asked from the server.

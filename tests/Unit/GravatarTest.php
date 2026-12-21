@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Onelegstudios\Shape\Facades\Shape;
+use Onelegdev\Shape\Facades\Shape;
 
 it('hashes the address the way gravatar hashes it', function () {
     // SHA-256 of the trimmed, lowercased address. Anything else is a URL for

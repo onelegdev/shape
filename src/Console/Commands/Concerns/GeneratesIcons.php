@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Onelegstudios\Shape\Console\Commands\Concerns;
+namespace Onelegdev\Shape\Console\Commands\Concerns;
 
 use Illuminate\Filesystem\Filesystem;
-use Onelegstudios\Shape\Icons\Component;
-use Onelegstudios\Shape\Icons\IconSource;
-use Onelegstudios\Shape\IconSet;
-use Onelegstudios\Shape\IconSlots;
+use Onelegdev\Shape\Icons\Component;
+use Onelegdev\Shape\Icons\IconSource;
+use Onelegdev\Shape\IconSet;
+use Onelegdev\Shape\IconSlots;
 
 /**
  * Turn a list of names into components, and record what each was drawn from.

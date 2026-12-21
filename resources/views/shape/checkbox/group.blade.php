@@ -27,6 +27,10 @@
     learns this from its children through `:has()`, so nothing is passed down
     and nothing has to agree.
 
+    A group of pills closes up further, to the gap between badges in a row of
+    them, and wraps the same way. Pills keep their own width in a row and in a
+    column alike: a chip stretched to the width of a form is a button.
+
     `@aware` walks past this component to the field, so a checkbox inside it
     still takes its name from `field-name` — nothing here has to pass it on.
 --}}
@@ -41,8 +45,9 @@ $horizontal = $orientation === 'horizontal';
 // The bare and the card gaps are exclusive rather than one overriding the
 // other: both sit at zero specificity, and two rules that tie would be settled
 // by whichever Tailwind happened to emit last.
-$bare = '[:where(&:not(:has(>[data-shape-checkbox-card])))]';
+$bare = '[:where(&:not(:has(>[data-shape-checkbox-card],>[data-shape-checkbox-pill])))]';
 $cards = '[:where(&:has(>[data-shape-checkbox-card]))]';
+$pills = '[:where(&:has(>[data-shape-checkbox-pill]):not(:has(>[data-shape-checkbox-card])))]';
 
 $classes = Shape::classes()
     ->add('flex')
@@ -50,6 +55,7 @@ $classes = Shape::classes()
         ? "flex-row flex-wrap items-start {$bare}:gap-x-6 {$bare}:gap-y-2"
         : "flex-col {$bare}:gap-2")
     ->add("{$cards}:gap-3")
+    ->add("{$pills}:gap-2")
 
     // Sharing the width is a row's business. In a column the flex axis is the
     // height, and a basis there would stretch every card to 12rem tall.

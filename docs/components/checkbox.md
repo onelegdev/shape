@@ -118,6 +118,36 @@ gap.
 The border, the background and the radius are written at zero specificity, so
 a rule of your own on `[data-shape-checkbox-card]` wins without a flag.
 
+## Pills
+
+`pill` draws the box and its label as a chip, for short choices that sit in a
+row: tags, filters, weekdays.
+
+@docs('preview', name: 'checkbox-pills', layout: 'stack')
+
+The box is hidden from sight only: the input is still focusable and still
+submitted, and the chip shows the state. Ticked, it fills with the
+[tone](#tones) and a tick appears in front of the label, so the state does not
+rest on colour alone. Focused, the ring goes around the chip. Pills use the
+[badge](badge.md)'s size scale, so a pill and a badge of the same `size` stand
+the same height.
+
+Inside a `checkbox.group` the pills close up to `gap-2` and keep their own width,
+in a row or a column.
+
+`icon` leads the chip, and the tick takes its place once the chip is ticked, so a
+chip with an icon does not grow when pressed. `icon-size` is `xs` unless you name
+it.
+
+@docs('preview', name: 'checkbox-pills-icon', layout: 'stack')
+
+A chip has no room for a `description`, so a pill does not draw one, and
+`indicator` does not apply. `card` and `pill` cannot be combined; asking for
+both throws.
+
+The border, the background and the radius are written at zero specificity, so
+a rule of your own on `[data-shape-checkbox-pill]` wins without a flag.
+
 ## Select all
 
 `all` makes a checkbox the one that ticks every other box in its group:
@@ -227,9 +257,10 @@ see [Overriding one](icon.md#overriding-one).
 | `id` | `{name}-{value}` | the element id; `{name}-all` with `all` |
 | `all` | `false` | ticks every box in its group or fieldset; submits nothing |
 | `card` | `false` | draws the box and its label as a bordered card |
+| `pill` | `false` | draws the label as a chip and hides the box |
 | `indicator` | `start` | `start`, `end`, `none` — where a card draws its box |
-| `icon` | — | an icon name, drawn in a card before the text |
-| `icon-size` | follows `size` | `xs`, `sm`, `base`, `lg`, `xl` |
+| `icon` | — | an icon name, drawn in a card or pill before the text |
+| `icon-size` | follows `size`; `xs` on a pill | `xs`, `sm`, `base`, `lg`, `xl` |
 
 `checked`, `disabled`, `required` and `wire:model` pass through to the
 `<input>`.

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Illuminate\Support\Facades\Blade;
+use Illuminate\View\ViewException;
 
 it('wraps the control in its own label so nothing has to be associated', function () {
     // A control inside its own label needs no `for`, so nothing can drift out of
@@ -264,7 +265,7 @@ it('closes a group up when it holds cards, without the two gaps tying', function
 
     expect($html)
         ->toContain(e('[:where(&:has(>[data-shape-checkbox-card]))]:gap-3'))
-        ->toContain(e('[:where(&:not(:has(>[data-shape-checkbox-card])))]:gap-x-6'));
+        ->toContain(e('[:where(&:not(:has(>[data-shape-checkbox-card],>[data-shape-checkbox-pill])))]:gap-x-6'));
 });
 
 it('draws a card\'s box at the start by default', function () {
@@ -330,4 +331,71 @@ it('sizes a card icon from size unless icon-size is named', function () {
 
 it('leaves the icon off a checkbox that is not a card', function () {
     expect(substr_count(Blade::render('<x-shape::checkbox icon="shape-user" name="role" />'), 'data-shape-icon'))->toBe(2);
+});
+
+it('draws the label as a pill when asked', function () {
+    $html = Blade::render('<x-shape::checkbox pill name="tags" value="php" label="PHP" />');
+
+    expect($html)
+        ->toContain('data-shape-checkbox-pill')
+        ->toContain('[:where(&amp;)]:rounded-full')
+        ->toContain('has-checked:bg-[var(--shape-tone)]')
+        ->toContain('has-focus-visible:outline-2')
+        ->toContain('id="tags-php"')
+        ->toContain('name="tags"')
+        ->not->toContain('data-shape-checkbox-card');
+});
+
+it('hides a pill\'s box from sight but keeps the input', function () {
+    $html = Blade::render('<x-shape::checkbox pill name="tags" value="php" label="PHP" />');
+
+    expect($html)
+        ->toContain('<span class="sr-only">')
+        ->toContain('type="checkbox"')
+        ->not->toContain('data-shape-indicator');
+});
+
+it('shows a tick in a pill once it is ticked, so the state is not colour alone', function () {
+    $html = Blade::render('<x-shape::checkbox pill name="tags" label="PHP" />');
+
+    expect($html)
+        ->toContain('hidden group-has-checked:block')
+        ->toContain('hidden group-has-indeterminate:block')
+        ->and(strpos($html, 'group-has-checked:block'))->toBeLessThan(strpos($html, '>PHP<'));
+});
+
+it('lets the tick take a pill icon\'s place', function () {
+    $html = Blade::render('<x-shape::checkbox pill icon="shape-user" name="tags" label="Members" />');
+
+    expect($html)->toContain('group-has-checked:hidden group-has-indeterminate:hidden');
+});
+
+it('pads a pill on the badge scale', function (string $size, string $scale) {
+    expect(Blade::render("<x-shape::checkbox pill size=\"{$size}\" name=\"tags\" />"))->toContain($scale);
+})->with([
+    ['xs', 'gap-1 px-1.5 py-0 text-2xs'],
+    ['sm', 'gap-1 px-2 py-0.5 text-2xs'],
+    ['base', 'gap-1.5 px-2.5 py-1 text-xs'],
+    ['lg', 'gap-1.5 px-3 py-1 text-sm'],
+    ['xl', 'gap-2 px-3.5 py-1 text-base'],
+]);
+
+it('leaves a pill\'s description out, and nothing pointing at it', function () {
+    $html = Blade::render('<x-shape::checkbox pill name="tags" value="php" label="PHP" description="A language." />');
+
+    expect($html)
+        ->not->toContain('A language.')
+        ->not->toContain('aria-describedby');
+});
+
+it('refuses to be both a card and a pill', function () {
+    Blade::render('<x-shape::checkbox card pill name="tags" />');
+})->throws(ViewException::class, 'both a card and a pill');
+
+it('closes a group of pills up without tying with the other gaps', function () {
+    $html = Blade::render('<x-shape::checkbox.group orientation="horizontal"><x-shape::checkbox pill name="a" /></x-shape::checkbox.group>');
+
+    expect($html)
+        ->toContain(e('[:where(&:has(>[data-shape-checkbox-pill]):not(:has(>[data-shape-checkbox-card])))]:gap-2'))
+        ->toContain(e('[:where(&:not(:has(>[data-shape-checkbox-card],>[data-shape-checkbox-pill])))]:gap-x-6'));
 });

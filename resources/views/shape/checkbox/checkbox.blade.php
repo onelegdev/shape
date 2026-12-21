@@ -51,6 +51,20 @@
     once the box is ticked, which with `indicator="none"` makes it part of how
     the state shows. `icon-size` follows `size` unless it is named, as it does
     on the alert and the empty state. Like `indicator`, it is a card's alone.
+
+    `pill` draws the label as a chip, for a short choice that sits in a row
+    with others: a tag, a filter, a weekday. The box goes out of sight the way
+    `indicator="none"` takes it from a card — still focusable, still submitted —
+    and the chip shows the state. Ticked, it fills with the tone and a tick
+    appears in front of the text, because a colour alone is not a state anyone
+    who cannot see it can read; that is the badge's rule, and the pill is drawn
+    on the badge's scale, so a pill and a badge of one size stand the same
+    height. An `icon` leads the chip and gives its place to the tick once
+    ticked, so a chip that has one does not grow when pressed. There is no room
+    for a `description` in a chip, so it is not drawn, and nothing points at it.
+
+    `card` and `pill` are two surfaces for one label, so asking for both raises
+    rather than picking one in silence.
 --}}
 
 @props([
@@ -62,6 +76,7 @@
     'id' => null,
     'all' => false,
     'card' => false,
+    'pill' => false,
     'indicator' => 'start',
     'icon' => null,
     'iconSize' => null,
@@ -72,6 +87,10 @@
 ])
 
 @php
+if ($card && $pill) {
+    throw new InvalidArgumentException('A checkbox cannot be both a card and a pill: they are two surfaces for the same label. Pick one.');
+}
+
 $field = $attributes->get('name') ?? $fieldName ?? $attributes->whereStartsWith('wire:model')->first();
 
 // A group of checkboxes shares one name, so the value is what separates them.
@@ -81,7 +100,7 @@ $controlId = $id ?? match (true) {
     filled($field) && filled($value) => $field.'-'.$value,
     default => $field,
 };
-$describedBy = filled($description) && filled($controlId) ? $controlId.'-description' : null;
+$describedBy = ! $pill && filled($description) && filled($controlId) ? $controlId.'-description' : null;
 
 $defaults = array_filter([
     'name' => $all ? null : $field,
@@ -118,7 +137,17 @@ $defaults = array_filter([
     default => ['size-4', 'size-3.5', 'xs', 'gap-2.5', 'text-sm', 'p-3.5', 'sm'],
 };
 
-$iconSize ??= $iconStep;
+$iconSize ??= $pill ? 'xs' : $iconStep;
+
+// A pill's padding, type and gap are the badge's, step for step, so the two
+// agree at every size; the border adds the two pixels an `outline` badge adds.
+$pillScale = ! $pill ? null : match ($size) {
+    'xs' => 'gap-1 px-1.5 py-0 text-2xs',
+    'sm' => 'gap-1 px-2 py-0.5 text-2xs',
+    'lg' => 'gap-1.5 px-3 py-1 text-sm',
+    'xl' => 'gap-2 px-3.5 py-1 text-base',
+    default => 'gap-1.5 px-2.5 py-1 text-xs',
+};
 
 $box = Shape::classes()
     ->add('peer col-start-1 row-start-1 appearance-none')
@@ -128,7 +157,7 @@ $box = Shape::classes()
     ->add('[:where(&)]:bg-white dark:[:where(&)]:bg-shape-900')
     ->add('checked:border-transparent checked:bg-[var(--shape-tone)]')
     ->add('indeterminate:border-transparent indeterminate:bg-[var(--shape-tone)]')
-    ->add($card ? 'outline-none' : 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--shape-ring)]')
+    ->add($card || $pill ? 'outline-none' : 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--shape-ring)]')
     ->add('disabled:cursor-not-allowed disabled:opacity-50')
     ->add('aria-invalid:border-shape-danger-500');
 
@@ -136,8 +165,12 @@ $box = Shape::classes()
 // elevated panel, and a set of choices stacked on a form wants a flat border
 // that the tone can take over. Border, background and radius are written at
 // zero specificity, so a rule of your own wins on its own.
-$wrapper = $card
-    ? Shape::classes()
+//
+// A pill's hover on a ticked chip is written with one more `:has()` than the
+// plain hover, so the ticked paint wins it outright rather than by whichever
+// rule Tailwind emitted last.
+$wrapper = match (true) {
+    $card => Shape::classes()
         ->add('group flex self-stretch items-start cursor-pointer '.$gap.' '.$inset)
         ->add('[:where(&)]:rounded-shape [:where(&)]:border [:where(&)]:border-shape-200 dark:[:where(&)]:border-shape-700')
         ->add('[:where(&)]:bg-white dark:[:where(&)]:bg-shape-900')
@@ -147,10 +180,27 @@ $wrapper = $card
         ->add('has-indeterminate:border-[var(--shape-tone)] has-indeterminate:ring-1 has-indeterminate:ring-[var(--shape-tone)]')
         ->add('has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[var(--shape-ring)]')
         ->add('has-aria-invalid:border-shape-danger-500')
-        ->add('has-disabled:cursor-not-allowed')
-    : 'group inline-flex items-start '.$gap.' has-disabled:cursor-not-allowed';
+        ->add('has-disabled:cursor-not-allowed'),
+    $pill => Shape::classes()
+        ->add('group inline-flex self-start items-center whitespace-nowrap cursor-pointer select-none font-medium '.$pillScale)
+        ->add('[:where(&)]:rounded-full [:where(&)]:border [:where(&)]:border-shape-300 dark:[:where(&)]:border-shape-600')
+        ->add('[:where(&)]:bg-white dark:[:where(&)]:bg-shape-900 text-[color:var(--shape-fg)]')
+        ->add('transition-colors duration-100')
+        ->add('has-enabled:hover:bg-shape-50 dark:has-enabled:hover:bg-shape-800')
+        ->add('has-checked:border-transparent has-checked:bg-[var(--shape-tone)] has-checked:text-[color:var(--shape-tone-fg)]')
+        ->add('has-indeterminate:border-transparent has-indeterminate:bg-[var(--shape-tone)] has-indeterminate:text-[color:var(--shape-tone-fg)]')
+        ->add('has-checked:has-enabled:hover:bg-[var(--shape-tone-hover)] has-indeterminate:has-enabled:hover:bg-[var(--shape-tone-hover)]')
+        ->add('has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[var(--shape-ring)]')
+        ->add('has-aria-invalid:border-shape-danger-500')
+        ->add('has-disabled:cursor-not-allowed has-disabled:opacity-50'),
+    default => 'group inline-flex items-start '.$gap.' has-disabled:cursor-not-allowed',
+};
 
-$indicatorAt = $card ? $indicator : 'start';
+$indicatorAt = match (true) {
+    $card => $indicator,
+    $pill => 'none',
+    default => 'start',
+};
 
 $indicatorClasses = match ($indicatorAt) {
     'end' => 'grid place-items-center pt-0.5 order-last',
@@ -170,36 +220,54 @@ $glyph = 'col-start-1 row-start-1 pointer-events-none '.$glyphBox.' text-[color:
     data-shape-checkbox
     @if ($card) data-shape-checkbox-card @endif
     @if ($card) data-shape-indicator="{{ $indicatorAt }}" @endif
+    @if ($pill) data-shape-checkbox-pill @endif
     data-shape-size="{{ $size }}"
     data-shape-tone="{{ $tone ?? 'neutral' }}"
 >
     <span class="{{ $indicatorClasses }}">
         <input type="checkbox" {{ $attributes->merge($defaults)->class($box) }} data-shape-control />
-        <x-shape::icon.shape-checked :size="$glyphDrawing" class="{{ $glyph }} peer-checked:opacity-100" />
-        <x-shape::icon.shape-indeterminate :size="$glyphDrawing" class="{{ $glyph }} peer-indeterminate:opacity-100" />
+        @unless ($pill)
+            <x-shape::icon.shape-checked :size="$glyphDrawing" class="{{ $glyph }} peer-checked:opacity-100" />
+            <x-shape::icon.shape-indeterminate :size="$glyphDrawing" class="{{ $glyph }} peer-indeterminate:opacity-100" />
+        @endunless
     </span>
 
-    @if ($card && filled($icon))
-        <x-shape::icon
-            :name="$icon"
-            :size="$iconSize"
-            class="text-[color:var(--shape-fg-muted)] transition-colors duration-100 group-has-checked:text-[color:var(--shape-tone)] group-has-disabled:opacity-50"
-        />
-    @endif
+    @if ($pill)
+        {{-- The chip's own marks, painted in whatever ink it resolved. The tick
+             and the dash take the icon's place rather than standing beside it. --}}
+        <x-shape::icon.shape-checked :size="$iconSize" class="hidden group-has-checked:block" />
+        <x-shape::icon.shape-indeterminate :size="$iconSize" class="hidden group-has-indeterminate:block" />
 
-    @if (filled($label))
-        {{-- `peer-` cannot reach here: the input is nested one level down, and a
-             peer has to be a previous sibling. The label is dimmed from the
-             wrapper instead. --}}
-        <span class="{{ $textClasses }}">
-            <span class="{{ $type }} font-medium text-[color:var(--shape-fg)]">{{ $label }}</span>
+        @if (filled($icon))
+            <x-shape::icon :name="$icon" :size="$iconSize" class="group-has-checked:hidden group-has-indeterminate:hidden" />
+        @endif
 
-            @if (filled($description))
-                <span
-                    @if ($describedBy) id="{{ $describedBy }}" @endif
-                    class="{{ $type }} text-[color:var(--shape-fg-muted)]"
-                >{{ $description }}</span>
-            @endif
-        </span>
+        @if (filled($label))
+            <span class="min-w-0 truncate">{{ $label }}</span>
+        @endif
+    @else
+        @if ($card && filled($icon))
+            <x-shape::icon
+                :name="$icon"
+                :size="$iconSize"
+                class="text-[color:var(--shape-fg-muted)] transition-colors duration-100 group-has-checked:text-[color:var(--shape-tone)] group-has-disabled:opacity-50"
+            />
+        @endif
+
+        @if (filled($label))
+            {{-- `peer-` cannot reach here: the input is nested one level down, and a
+                 peer has to be a previous sibling. The label is dimmed from the
+                 wrapper instead. --}}
+            <span class="{{ $textClasses }}">
+                <span class="{{ $type }} font-medium text-[color:var(--shape-fg)]">{{ $label }}</span>
+
+                @if (filled($description))
+                    <span
+                        @if ($describedBy) id="{{ $describedBy }}" @endif
+                        class="{{ $type }} text-[color:var(--shape-fg-muted)]"
+                    >{{ $description }}</span>
+                @endif
+            </span>
+        @endif
     @endif
 </label>

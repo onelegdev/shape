@@ -30,6 +30,17 @@ jobs:
             testbench: 10.*
           - laravel: 13.*
             testbench: 11.*
+          # PHP 8.6 runs against Laravel 13 only.
+          - php: '8.6'
+            laravel: 13.*
+            testbench: 11.*
+            stability: prefer-lowest
+            os: ubuntu-latest
+          - php: '8.6'
+            laravel: 13.*
+            testbench: 11.*
+            stability: prefer-stable
+            os: ubuntu-latest
           # Windows catches path separators, drive letters, and shell assumptions,
           # none of which vary by PHP or Laravel version. One current lane carries
           # the whole signal; the rest re-ran the same string handling twelve times.

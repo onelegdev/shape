@@ -19,6 +19,18 @@ The fill reads the same tone variables the [button](button.md) and
 [badge](badge.md) read, so a checkbox given a tone agrees with everything else
 given the same one.
 
+## Checked
+
+`checked` ticks the box when the page renders:
+
+@docs('preview', name: 'checkbox-checked', layout: 'stack')
+
+Bind it to tick the box from a value. A bound `false` leaves the attribute off:
+
+```blade
+<x-shape::checkbox name="newsletter" label="Send me the newsletter" :checked="$user->subscribed" />
+```
+
 ## Disabled
 
 @docs('preview', name: 'checkbox-disabled', layout: 'stack')
@@ -77,6 +89,18 @@ ordinary checkbox that changes nothing else. With it, the boxes it changes get
 set when the page loads, after a `wire:navigate`, after a form reset and after
 every change; a Livewire re-render that changes which boxes are ticked is
 reflected at the next change.
+
+## Livewire
+
+`wire:model` passes through to the `<input>`, and a checkbox without a `name`
+takes its name and id from it:
+
+@docs('preview', name: 'checkbox-livewire', layout: 'stack')
+
+Livewire sets the box from the property, so the default belongs in the
+component rather than in `checked`. `required` passes through the same way and
+asks the browser to block the submit until the box is ticked; it changes nothing
+you can see.
 
 ## Indeterminate
 

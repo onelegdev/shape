@@ -55,19 +55,20 @@
     `pill` draws the label as a chip, for a short choice that sits in a row
     with others: a tag, a filter, a weekday. The box goes out of sight the way
     `indicator="none"` takes it from a card — still focusable, still submitted —
-    and the chip shows the state. Ticked, it fills with the tone and a tick
-    appears in front of the text, because a colour alone is not a state anyone
-    who cannot see it can read; that is the badge's rule, and the pill is drawn
-    on the badge's scale, so a pill and a badge of one size stand the same
-    height. An `icon` leads the chip and gives its place to the tick once
-    ticked, so a chip that has one does not grow when pressed. There is no room
-    for a `description` in a chip, so it is not drawn, and nothing points at it.
+    and the chip shows the state. Ticked, it fills with the tone. An `icon`
+    leads the chip and gives its place to a tick once ticked, so the chip
+    keeps its width. A chip without one draws no tick: there is nothing for
+    it to replace, and a tick that came and went would make the chip grow
+    when pressed and pull its neighbours along. The pill is drawn on the
+    badge's scale, so a pill and a badge of one size stand the same height.
+    There is no room for a `description` in a chip, so it is not drawn, and
+    nothing points at it.
 
     `button` draws the label as a toggle button, for a choice that reads as an
     action pressed on or off: a format, a view, a day in a schedule. It is the
-    pill's arrangement on the button's scale — box out of sight, tick in front
-    of the text once ticked, an `icon` giving its place to it, no description —
-    so a toggle and a button of one size stand the same height. At rest it is
+    pill's arrangement on the button's scale — box out of sight, an `icon`
+    giving its place to a tick once ticked and no tick without one, no
+    description — so a toggle and a button of one size stand the same height. At rest it is
     an `outline` button; ticked, it fills with the tone and takes the edge a
     bordered `primary` button takes. Inside a `checkbox.group` the buttons join
     into one segmented control, the way `button.group` joins buttons.
@@ -275,13 +276,12 @@ $glyph = 'col-start-1 row-start-1 pointer-events-none '.$glyphBox.' text-[color:
     </span>
 
     @if ($boxless)
-        {{-- The chip's or the button's own marks, painted in whatever ink it
-             resolved. The tick and the dash take the icon's place rather than
-             standing beside it. --}}
-        <x-shape::icon.shape-checked :size="$iconSize" class="hidden group-has-checked:block" />
-        <x-shape::icon.shape-indeterminate :size="$iconSize" class="hidden group-has-indeterminate:block" />
-
+        {{-- With an icon, the tick and the dash take its place, so the width
+             holds. Without one there is no place to take, and a mark that came
+             and went would change the width, so the fill alone shows it. --}}
         @if (filled($icon))
+            <x-shape::icon.shape-checked :size="$iconSize" class="hidden group-has-checked:block" />
+            <x-shape::icon.shape-indeterminate :size="$iconSize" class="hidden group-has-indeterminate:block" />
             <x-shape::icon :name="$icon" :size="$iconSize" class="group-has-checked:hidden group-has-indeterminate:hidden" />
         @endif
 

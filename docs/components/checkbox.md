@@ -127,16 +127,16 @@ row: tags, filters, weekdays.
 
 The box is hidden from sight only: the input is still focusable and still
 submitted, and the chip shows the state. Ticked, it fills with the
-[tone](#tones) and a tick appears in front of the label, so the state does not
-rest on colour alone. Focused, the ring goes around the chip. Pills use the
+[tone](#tones). Focused, the ring goes around the chip. Pills use the
 [badge](badge.md)'s size scale, so a pill and a badge of the same `size` stand
 the same height.
 
 Inside a `checkbox.group` the pills close up to `gap-2` and keep their own width,
 in a row or a column.
 
-`icon` leads the chip, and the tick takes its place once the chip is ticked, so a
-chip with an icon does not grow when pressed. `icon-size` is `xs` unless you name
+`icon` leads the chip, and a tick takes its place once the chip is ticked, so
+the chip keeps its width. A chip without an icon draws no tick, since one that
+came and went would make it grow when pressed. `icon-size` is `xs` unless you name
 it.
 
 @docs('preview', name: 'checkbox-pills-icon', layout: 'stack')
@@ -157,8 +157,7 @@ as something pressed on or off: days in a schedule, formats, views.
 
 As with a pill, the box is hidden from sight only: the input is still focusable
 and still submitted. At rest the button looks like an `outline`
-[button](button.md); ticked, it fills with the [tone](#tones) and a tick appears
-in front of the label. Toggle buttons use the button's size scale, so a toggle
+[button](button.md); ticked, it fills with the [tone](#tones). Toggle buttons use the button's size scale, so a toggle
 and a button of the same `size` stand the same height.
 
 Inside a `checkbox.group` the buttons join into one segmented control, the way
@@ -173,8 +172,8 @@ out of room. Use it when the choices do not read as one control.
 
 @docs('preview', name: 'checkbox-buttons-separate', layout: 'stack')
 
-`icon` leads the label, and the tick takes its place once the button is ticked.
-`icon-size` is `sm` unless you name it, as on a button.
+`icon` leads the label, and a tick takes its place once the button is ticked.
+A button without an icon draws no tick, so it keeps its width. `icon-size` is `sm` unless you name it, as on a button.
 
 @docs('preview', name: 'checkbox-buttons-icon', layout: 'stack')
 

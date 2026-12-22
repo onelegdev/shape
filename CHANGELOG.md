@@ -7,7 +7,8 @@
 `<x-shape::checkbox button>` draws the checkbox and its label as a toggle button
 on the button's size scale, with the box hidden but still focusable and
 submitted. At rest it looks like an `outline` button; ticked, it fills with the
-tone and a tick appears before the label, taking an `icon`'s place. Inside a
+tone, and an `icon` gives its place to a tick; without an icon no tick is
+drawn, so the button keeps its width. Inside a
 `checkbox.group` the buttons join into one segmented control with shared seams,
 like `button.group`; `separate` on the group keeps them apart with a gap
 instead. `button` together with `card` or `pill` throws.
@@ -16,8 +17,8 @@ instead. `button` together with `card` or `pill` throws.
 
 `<x-shape::checkbox pill>` draws the checkbox and its label as a chip on the
 badge's size scale, with the box hidden but still focusable and submitted.
-Ticked, the chip fills with the tone and a tick appears before the label; an
-`icon` gives its place to the tick, so the chip keeps its width. Inside a
+Ticked, the chip fills with the tone, and an `icon` gives its place to a tick;
+without an icon no tick is drawn, so the chip keeps its width. Inside a
 `checkbox.group` pills close up to an 8px gap and keep their own width. `card`
 and `pill` together throw.
 

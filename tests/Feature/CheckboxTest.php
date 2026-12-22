@@ -355,19 +355,20 @@ it('hides a pill\'s box from sight but keeps the input', function () {
         ->not->toContain('data-shape-indicator');
 });
 
-it('shows a tick in a pill once it is ticked, so the state is not colour alone', function () {
-    $html = Blade::render('<x-shape::checkbox pill name="tags" label="PHP" />');
-
-    expect($html)
-        ->toContain('hidden group-has-checked:block')
-        ->toContain('hidden group-has-indeterminate:block')
-        ->and(strpos($html, 'group-has-checked:block'))->toBeLessThan(strpos($html, '>PHP<'));
+it('draws no tick or dash in a pill without an icon, so it keeps its width', function () {
+    expect(Blade::render('<x-shape::checkbox pill name="tags" label="PHP" />'))
+        ->not->toContain('group-has-checked:block')
+        ->not->toContain('group-has-indeterminate:block');
 });
 
 it('lets the tick take a pill icon\'s place', function () {
     $html = Blade::render('<x-shape::checkbox pill icon="shape-user" name="tags" label="Members" />');
 
-    expect($html)->toContain('group-has-checked:hidden group-has-indeterminate:hidden');
+    expect($html)
+        ->toContain('hidden group-has-checked:block')
+        ->toContain('hidden group-has-indeterminate:block')
+        ->toContain('group-has-checked:hidden group-has-indeterminate:hidden')
+        ->and(strpos($html, 'group-has-checked:block'))->toBeLessThan(strpos($html, '>Members<'));
 });
 
 it('pads a pill on the badge scale', function (string $size, string $scale) {
@@ -432,7 +433,13 @@ it('hides a toggle button\'s box from sight but keeps the input', function () {
         ->not->toContain('data-shape-indicator');
 });
 
-it('shows a tick in a toggle button once it is ticked, in place of its icon', function () {
+it('draws no tick or dash in a toggle button without an icon, so it keeps its width', function () {
+    expect(Blade::render('<x-shape::checkbox button name="format" label="Bold" />'))
+        ->not->toContain('group-has-checked:block')
+        ->not->toContain('group-has-indeterminate:block');
+});
+
+it('lets the tick take a toggle button icon\'s place', function () {
     $html = Blade::render('<x-shape::checkbox button icon="shape-user" name="view" label="Mine" />');
 
     expect($html)

@@ -265,7 +265,7 @@ it('closes a group up when it holds cards, without the two gaps tying', function
 
     expect($html)
         ->toContain(e('[:where(&:has(>[data-shape-checkbox-card]))]:gap-3'))
-        ->toContain(e('[:where(&:not(:has(>[data-shape-checkbox-card],>[data-shape-checkbox-pill])))]:gap-x-6'));
+        ->toContain(e('[:where(&:not(:has(>[data-shape-checkbox-card],>[data-shape-checkbox-pill],>[data-shape-checkbox-button])))]:gap-x-6'));
 });
 
 it('draws a card\'s box at the start by default', function () {
@@ -392,10 +392,109 @@ it('refuses to be both a card and a pill', function () {
     Blade::render('<x-shape::checkbox card pill name="tags" />');
 })->throws(ViewException::class, 'both a card and a pill');
 
+it('refuses a button alongside another surface', function (string $props, string $message) {
+    Blade::render("<x-shape::checkbox {$props} name=\"tags\" />");
+})->throws(ViewException::class)->with([
+    ['card button', 'both a card and a button'],
+    ['pill button', 'both a pill and a button'],
+]);
+
 it('closes a group of pills up without tying with the other gaps', function () {
     $html = Blade::render('<x-shape::checkbox.group orientation="horizontal"><x-shape::checkbox pill name="a" /></x-shape::checkbox.group>');
 
     expect($html)
-        ->toContain(e('[:where(&:has(>[data-shape-checkbox-pill]):not(:has(>[data-shape-checkbox-card])))]:gap-2'))
-        ->toContain(e('[:where(&:not(:has(>[data-shape-checkbox-card],>[data-shape-checkbox-pill])))]:gap-x-6'));
+        ->toContain(e('[:where(&:has(>[data-shape-checkbox-pill]):not(:has(>[data-shape-checkbox-card],>[data-shape-checkbox-button])))]:gap-2'))
+        ->toContain(e('[:where(&:not(:has(>[data-shape-checkbox-card],>[data-shape-checkbox-pill],>[data-shape-checkbox-button])))]:gap-x-6'));
+});
+
+it('draws the label as a toggle button when asked', function () {
+    $html = Blade::render('<x-shape::checkbox button name="format" value="bold" label="Bold" />');
+
+    expect($html)
+        ->toContain('data-shape-checkbox-button')
+        ->toContain('[:where(&amp;)]:rounded-shape')
+        ->toContain('bg-[var(--shape-tone-surface)]')
+        ->toContain('has-checked:bg-[var(--shape-tone)]')
+        ->toContain('has-checked:border-[var(--shape-tone-hover)]')
+        ->toContain('has-focus-visible:outline-2')
+        ->toContain('id="format-bold"')
+        ->toContain('name="format"')
+        ->not->toContain('data-shape-checkbox-pill')
+        ->not->toContain('data-shape-checkbox-card');
+});
+
+it('hides a toggle button\'s box from sight but keeps the input', function () {
+    $html = Blade::render('<x-shape::checkbox button name="format" value="bold" label="Bold" />');
+
+    expect($html)
+        ->toContain('<span class="sr-only">')
+        ->toContain('type="checkbox"')
+        ->not->toContain('data-shape-indicator');
+});
+
+it('shows a tick in a toggle button once it is ticked, in place of its icon', function () {
+    $html = Blade::render('<x-shape::checkbox button icon="shape-user" name="view" label="Mine" />');
+
+    expect($html)
+        ->toContain('hidden group-has-checked:block')
+        ->toContain('group-has-checked:hidden group-has-indeterminate:hidden')
+        ->and(strpos($html, 'group-has-checked:block'))->toBeLessThan(strpos($html, '>Mine<'));
+});
+
+it('sizes a toggle button on the button scale', function (string $size, string $scale) {
+    expect(Blade::render("<x-shape::checkbox button size=\"{$size}\" name=\"format\" />"))->toContain(e($scale));
+})->with([
+    ['xs', 'h-6 gap-1 px-2 [:where(&)]:text-xs'],
+    ['sm', 'h-8 gap-1.5 px-3 [:where(&)]:text-sm'],
+    ['base', 'h-10 gap-2 px-4 [:where(&)]:text-sm'],
+    ['lg', 'h-12 gap-2 px-5 [:where(&)]:text-base'],
+    ['xl', 'h-14 gap-2.5 px-6 [:where(&)]:text-lg'],
+]);
+
+it('leaves a toggle button\'s description out, and nothing pointing at it', function () {
+    $html = Blade::render('<x-shape::checkbox button name="format" value="bold" label="Bold" description="Heavier." />');
+
+    expect($html)
+        ->not->toContain('Heavier.')
+        ->not->toContain('aria-describedby');
+});
+
+it('joins a group of toggle buttons into one segmented control', function () {
+    $html = Blade::render('<x-shape::checkbox.group orientation="horizontal"><x-shape::checkbox button name="a" /></x-shape::checkbox.group>');
+
+    expect($html)
+        ->toContain(e('[&:has(>[data-shape-checkbox-button])]:inline-flex'))
+        ->toContain(e('[&:has(>[data-shape-checkbox-button])]:flex-nowrap'))
+        ->toContain(e('[&>[data-shape-checkbox-button]:not(:first-child)]:-ml-px'))
+        ->toContain(e('[&>[data-shape-checkbox-button]:not(:first-child)]:rounded-l-none'))
+        ->toContain(e('[&>[data-shape-checkbox-button]:not(:last-child)]:rounded-r-none'))
+        ->toContain(e('[&>[data-shape-checkbox-button]:not(:only-child):has(:focus-visible)]:-outline-offset-2'));
+});
+
+it('joins a column of toggle buttons along its height', function () {
+    $html = Blade::render('<x-shape::checkbox.group><x-shape::checkbox button name="a" /></x-shape::checkbox.group>');
+
+    expect($html)
+        ->toContain(e('[&>[data-shape-checkbox-button]:not(:first-child)]:-mt-px'))
+        ->toContain(e('[&>[data-shape-checkbox-button]:not(:first-child)]:rounded-t-none'))
+        ->toContain(e('[&>[data-shape-checkbox-button]:not(:last-child)]:rounded-b-none'))
+        ->not->toContain('-ml-px');
+});
+
+it('keeps a group of toggle buttons apart when asked', function () {
+    $html = Blade::render('<x-shape::checkbox.group orientation="horizontal" separate><x-shape::checkbox button name="a" /></x-shape::checkbox.group>');
+
+    expect($html)
+        ->toContain('data-shape-separate')
+        ->toContain(e('[:where(&:has(>[data-shape-checkbox-button]))]:gap-2'))
+        ->toContain('flex-wrap')
+        ->not->toContain('flex-nowrap')
+        ->not->toContain('-ml-px')
+        ->not->toContain('rounded-l-none')
+        ->not->toContain('-outline-offset-2');
+});
+
+it('joins toggle buttons unless the group is separate', function () {
+    expect(Blade::render('<x-shape::checkbox.group><x-shape::checkbox button name="a" /></x-shape::checkbox.group>'))
+        ->not->toContain('data-shape-separate');
 });

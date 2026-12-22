@@ -148,6 +148,43 @@ both throws.
 The border, the background and the radius are written at zero specificity, so
 a rule of your own on `[data-shape-checkbox-pill]` wins without a flag.
 
+## Buttons
+
+`button` draws the box and its label as a toggle button, for choices that read
+as something pressed on or off: days in a schedule, formats, views.
+
+@docs('preview', name: 'checkbox-buttons', layout: 'stack')
+
+As with a pill, the box is hidden from sight only: the input is still focusable
+and still submitted. At rest the button looks like an `outline`
+[button](button.md); ticked, it fills with the [tone](#tones) and a tick appears
+in front of the label. Toggle buttons use the button's size scale, so a toggle
+and a button of the same `size` stand the same height.
+
+Inside a `checkbox.group` the buttons join into one segmented control, the way
+`button.group` joins buttons: no gap, one shared seam between neighbours, and
+square corners where they meet. The group shrinks to fit its buttons and does
+not wrap, and the focus ring turns inward so a neighbour cannot paint over it.
+A vertical group stacks them into a column of equal width.
+
+`separate` on the group keeps the buttons apart: each one keeps its own corners
+and its outward focus ring, they sit `gap-2` apart, and a row wraps when it runs
+out of room. Use it when the choices do not read as one control.
+
+@docs('preview', name: 'checkbox-buttons-separate', layout: 'stack')
+
+`icon` leads the label, and the tick takes its place once the button is ticked.
+`icon-size` is `sm` unless you name it, as on a button.
+
+@docs('preview', name: 'checkbox-buttons-icon', layout: 'stack')
+
+A toggle button does not draw a `description`, and `indicator` does not apply.
+`button` cannot be combined with `card` or `pill`; asking for more than one
+throws.
+
+The radius, the weight and the shadow are written at zero specificity, so a
+rule of your own on `[data-shape-checkbox-button]` wins without a flag.
+
 ## Select all
 
 `all` makes a checkbox the one that ticks every other box in its group:
@@ -258,9 +295,10 @@ see [Overriding one](icon.md#overriding-one).
 | `all` | `false` | ticks every box in its group or fieldset; submits nothing |
 | `card` | `false` | draws the box and its label as a bordered card |
 | `pill` | `false` | draws the label as a chip and hides the box |
+| `button` | `false` | draws the label as a toggle button and hides the box |
 | `indicator` | `start` | `start`, `end`, `none` — where a card draws its box |
-| `icon` | — | an icon name, drawn in a card or pill before the text |
-| `icon-size` | follows `size`; `xs` on a pill | `xs`, `sm`, `base`, `lg`, `xl` |
+| `icon` | — | an icon name, drawn in a card, pill or button before the text |
+| `icon-size` | follows `size`; `xs` on a pill, `sm` on a button | `xs`, `sm`, `base`, `lg`, `xl` |
 
 `checked`, `disabled`, `required` and `wire:model` pass through to the
 `<input>`.
@@ -270,6 +308,7 @@ see [Overriding one](icon.md#overriding-one).
 | Prop | Default | Values |
 | --- | --- | --- |
 | `orientation` | `vertical` | `vertical`, `horizontal` |
+| `separate` | `false` | keeps toggle buttons apart instead of joining them |
 
 The control sits inside its own `<label>`, so nothing needs a `for` and nothing
 can drift out of sync. The `id` is still resolved and rendered, because

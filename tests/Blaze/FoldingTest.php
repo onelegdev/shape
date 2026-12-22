@@ -454,6 +454,22 @@ it('folds checkbox pills in a group', function () {
         ->and(preg_match_all('/\sdata-shape-checkbox-pill\s/', $html))->toBe(2);
 });
 
+it('folds checkbox buttons in a group', function () {
+    $folded = array_count_values(foldedComponentsWhileRendering('static-checkbox-buttons'));
+
+    expect($folded)->toMatchArray([
+        'shape::field' => 1,
+        'shape::checkbox.group' => 1,
+        'shape::checkbox' => 2,
+    ]);
+
+    $html = view('static-checkbox-buttons')->render();
+
+    expect($html)
+        ->toContain('id="format-bold"')
+        ->and(preg_match_all('/\sdata-shape-checkbox-button\s/', $html))->toBe(2);
+});
+
 it('leaves nothing in the form fixture to resolve at runtime', function () {
     $fixture = __DIR__.'/../fixtures/views/static-form.blade.php';
 

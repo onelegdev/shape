@@ -63,8 +63,17 @@
     ticked, so a chip that has one does not grow when pressed. There is no room
     for a `description` in a chip, so it is not drawn, and nothing points at it.
 
-    `card` and `pill` are two surfaces for one label, so asking for both raises
-    rather than picking one in silence.
+    `button` draws the label as a toggle button, for a choice that reads as an
+    action pressed on or off: a format, a view, a day in a schedule. It is the
+    pill's arrangement on the button's scale — box out of sight, tick in front
+    of the text once ticked, an `icon` giving its place to it, no description —
+    so a toggle and a button of one size stand the same height. At rest it is
+    an `outline` button; ticked, it fills with the tone and takes the edge a
+    bordered `primary` button takes. Inside a `checkbox.group` the buttons join
+    into one segmented control, the way `button.group` joins buttons.
+
+    `card`, `pill` and `button` are three surfaces for one label, so asking for
+    more than one raises rather than picking one in silence.
 --}}
 
 @props([
@@ -77,6 +86,7 @@
     'all' => false,
     'card' => false,
     'pill' => false,
+    'button' => false,
     'indicator' => 'start',
     'icon' => null,
     'iconSize' => null,
@@ -87,9 +97,14 @@
 ])
 
 @php
-if ($card && $pill) {
-    throw new InvalidArgumentException('A checkbox cannot be both a card and a pill: they are two surfaces for the same label. Pick one.');
+$surfaces = array_keys(array_filter(['card' => $card, 'pill' => $pill, 'button' => $button]));
+
+if (count($surfaces) > 1) {
+    throw new InvalidArgumentException('A checkbox cannot be both a '.implode(' and a ', $surfaces).': they are surfaces for the same label. Pick one.');
 }
+
+// A pill and a button hide the box and draw the state on the label itself.
+$boxless = $pill || $button;
 
 $field = $attributes->get('name') ?? $fieldName ?? $attributes->whereStartsWith('wire:model')->first();
 
@@ -100,7 +115,7 @@ $controlId = $id ?? match (true) {
     filled($field) && filled($value) => $field.'-'.$value,
     default => $field,
 };
-$describedBy = ! $pill && filled($description) && filled($controlId) ? $controlId.'-description' : null;
+$describedBy = ! $boxless && filled($description) && filled($controlId) ? $controlId.'-description' : null;
 
 $defaults = array_filter([
     'name' => $all ? null : $field,
@@ -137,7 +152,11 @@ $defaults = array_filter([
     default => ['size-4', 'size-3.5', 'xs', 'gap-2.5', 'text-sm', 'p-3.5', 'sm'],
 };
 
-$iconSize ??= $pill ? 'xs' : $iconStep;
+$iconSize ??= match (true) {
+    $pill => 'xs',
+    $button => 'sm',
+    default => $iconStep,
+};
 
 // A pill's padding, type and gap are the badge's, step for step, so the two
 // agree at every size; the border adds the two pixels an `outline` badge adds.
@@ -149,6 +168,16 @@ $pillScale = ! $pill ? null : match ($size) {
     default => 'gap-1.5 px-2.5 py-1 text-xs',
 };
 
+// A toggle button's height, padding, gap and type are the button's, step for
+// step: 24 to 56 pixels, eight apart.
+$buttonScale = ! $button ? null : match ($size) {
+    'xs' => 'h-6 gap-1 px-2 [:where(&)]:text-xs',
+    'sm' => 'h-8 gap-1.5 px-3 [:where(&)]:text-sm',
+    'lg' => 'h-12 gap-2 px-5 [:where(&)]:text-base',
+    'xl' => 'h-14 gap-2.5 px-6 [:where(&)]:text-lg',
+    default => 'h-10 gap-2 px-4 [:where(&)]:text-sm',
+};
+
 $box = Shape::classes()
     ->add('peer col-start-1 row-start-1 appearance-none')
     ->add($boxSize.' shrink-0 transition-colors duration-100')
@@ -157,7 +186,7 @@ $box = Shape::classes()
     ->add('[:where(&)]:bg-white dark:[:where(&)]:bg-shape-900')
     ->add('checked:border-transparent checked:bg-[var(--shape-tone)]')
     ->add('indeterminate:border-transparent indeterminate:bg-[var(--shape-tone)]')
-    ->add($card || $pill ? 'outline-none' : 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--shape-ring)]')
+    ->add($card || $boxless ? 'outline-none' : 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--shape-ring)]')
     ->add('disabled:cursor-not-allowed disabled:opacity-50')
     ->add('aria-invalid:border-shape-danger-500');
 
@@ -193,12 +222,24 @@ $wrapper = match (true) {
         ->add('has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[var(--shape-ring)]')
         ->add('has-aria-invalid:border-shape-danger-500')
         ->add('has-disabled:cursor-not-allowed has-disabled:opacity-50'),
+    $button => Shape::classes()
+        ->add('group inline-flex items-center justify-center whitespace-nowrap cursor-pointer select-none '.$buttonScale)
+        ->add('[:where(&)]:rounded-shape [:where(&)]:font-medium [:where(&)]:shadow-sm')
+        ->add('border border-[var(--shape-tone-border)] bg-[var(--shape-tone-surface)] text-[var(--shape-tone-ink)]')
+        ->add('transition-colors duration-100')
+        ->add('has-enabled:hover:bg-[var(--shape-tone-surface-hover)]')
+        ->add('has-checked:border-[var(--shape-tone-hover)] has-checked:bg-[var(--shape-tone)] has-checked:text-[var(--shape-tone-fg)]')
+        ->add('has-indeterminate:border-[var(--shape-tone-hover)] has-indeterminate:bg-[var(--shape-tone)] has-indeterminate:text-[var(--shape-tone-fg)]')
+        ->add('has-checked:has-enabled:hover:bg-[var(--shape-tone-hover)] has-indeterminate:has-enabled:hover:bg-[var(--shape-tone-hover)]')
+        ->add('has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[var(--shape-ring)]')
+        ->add('has-aria-invalid:border-shape-danger-500')
+        ->add('has-disabled:cursor-not-allowed has-disabled:opacity-50'),
     default => 'group inline-flex items-start '.$gap.' has-disabled:cursor-not-allowed',
 };
 
 $indicatorAt = match (true) {
     $card => $indicator,
-    $pill => 'none',
+    $boxless => 'none',
     default => 'start',
 };
 
@@ -221,20 +262,22 @@ $glyph = 'col-start-1 row-start-1 pointer-events-none '.$glyphBox.' text-[color:
     @if ($card) data-shape-checkbox-card @endif
     @if ($card) data-shape-indicator="{{ $indicatorAt }}" @endif
     @if ($pill) data-shape-checkbox-pill @endif
+    @if ($button) data-shape-checkbox-button @endif
     data-shape-size="{{ $size }}"
     data-shape-tone="{{ $tone ?? 'neutral' }}"
 >
     <span class="{{ $indicatorClasses }}">
         <input type="checkbox" {{ $attributes->merge($defaults)->class($box) }} data-shape-control />
-        @unless ($pill)
+        @unless ($boxless)
             <x-shape::icon.shape-checked :size="$glyphDrawing" class="{{ $glyph }} peer-checked:opacity-100" />
             <x-shape::icon.shape-indeterminate :size="$glyphDrawing" class="{{ $glyph }} peer-indeterminate:opacity-100" />
         @endunless
     </span>
 
-    @if ($pill)
-        {{-- The chip's own marks, painted in whatever ink it resolved. The tick
-             and the dash take the icon's place rather than standing beside it. --}}
+    @if ($boxless)
+        {{-- The chip's or the button's own marks, painted in whatever ink it
+             resolved. The tick and the dash take the icon's place rather than
+             standing beside it. --}}
         <x-shape::icon.shape-checked :size="$iconSize" class="hidden group-has-checked:block" />
         <x-shape::icon.shape-indeterminate :size="$iconSize" class="hidden group-has-indeterminate:block" />
 
